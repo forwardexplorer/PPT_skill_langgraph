@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# # .env includes the configurations of the API and URL, etc.
+# .env
+
+# memory file can store the analysis process based on the PPT skill if commanded
+memory
+
+
+

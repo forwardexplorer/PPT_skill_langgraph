@@ -1,0 +1,9 @@
+fastmcp>=2.0.0
+langgraph>=0.0.20
+python-pptx>=0.6.21
+sentence-transformers>=2.2.2
+faiss-cpu>=1.7.4
+pymupdf>=1.23.0
+openai>=1.6.0
+python-dotenv>=1.0.0
+requests>=2.31.0
