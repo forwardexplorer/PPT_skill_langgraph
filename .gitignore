@@ -9,7 +9,7 @@ wheels/
 
 # Virtual environments
 .venv
-.langgraph-api
+.langgraph_api
 .python-version
 
 import_trace.txt
