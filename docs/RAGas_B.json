@@ -1,0 +1,44 @@
+[
+    {
+      "question": "在 GE-VPR 的实现中,用于高度聚合混合结构特征的 NetVLAD 聚类中心数量 K 被设置为多少?",
+      "level": "L1",
+      "required_information": ["NetVLAD 聚类中心数量 K 的具体取值"],
+      "evidence_ids": ["E-IMPL-1"],
+      "why_this_level": "该数值在实现细节中被单一句子直接给出,无需跨段整合或推理即可获得。"
+    },
+    {
+      "question": "作者在训练和评估模型时使用的是哪一款 GPU?",
+      "level": "L1",
+      "required_information": ["实验所用 GPU 型号"],
+      "evidence_ids": ["E-HW"],
+      "why_this_level": "GPU 型号在单一句子中明确陈述,属直接可读取的事实。"
+    },
+    {
+      "question": "本文用于训练和评估所提出方法的两个城市自动驾驶数据集分别是什么?",
+      "level": "L1",
+      "required_information": ["两个实验数据集的名称"],
+      "evidence_ids": ["E-DATA"],
+      "why_this_level": "两个数据集名称在同一句证据中并列给出,属单一证据位置的直接事实。"
+    },
+    {
+      "question": "在长期轨迹定位实验中,仅使用里程计(odometry-only)方法得到的平均绝对轨迹误差(ATE)是多少米?",
+      "level": "L1",
+      "required_information": ["odometry-only 方法的平均 ATE 数值"],
+      "evidence_ids": ["E-ATE"],
+      "why_this_level": "该数值在单一句子中直接给出,无需与其它方法比较即可回答。"
+    },
+    {
+      "question": "在点云退化鲁棒性实验中,随着点云退化,GE-VPR 的 R@1 从多少下降到多少?",
+      "level": "L1",
+      "required_information": ["点云退化前后的 R@1 起始值与终止值"],
+      "evidence_ids": ["E-DEGRAD"],
+      "why_this_level": "起止两个数值在同一句证据中连续给出,可直接读取,不构成跨段整合。"
+    },
+    {
+      "question": "GE-VPR 在度量学习训练中采用的是哪一种损失函数?",
+      "level": "L1",
+      "required_information": ["训练所用损失函数的名称"],
+      "evidence_ids": ["E-LOSS"],
+      "why_this_level": "损失函数名称在单一句子中明确说明,属直接可验证的事实。"
+    }
+  ]

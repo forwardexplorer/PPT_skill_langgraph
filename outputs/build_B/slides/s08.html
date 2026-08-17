@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+.lead { position:absolute; left:60pt; top:56pt; width:600pt; color:#1F3864; font-size:14.5pt; font-weight:bold; }
+.flow { position:absolute; background:#1F3864; border-radius:7pt; }
+.fl { position:absolute; color:#ffffff; font-size:10.5pt; font-weight:bold; text-align:center; }
+.eqbox { position:absolute; background:#f0f4fb; border-radius:6pt; border-left:4pt solid #17A2B8; }
+.eq { position:absolute; color:#1F3864; font-size:11pt; font-family:Georgia,serif; }
+.eqn{ position:absolute; color:#64748b; font-size:10pt; }
+</style></head>
+<body>
+  <div class="hband"></div><div class="hnum"><p>03</p></div>
+  <div class="htitle"><p>Method — Hybrid 2D-3D Extraction</p></div>
+  <div class="hsub"><p>Step 2 / 3</p></div>
+
+  <div class="lead"><p>Enrich stable 3D structure with 2D semantics via a keypoint-based fusion network</p></div>
+
+  <!-- pipeline strip -->
+  <div class="flow" style="left:60pt; top:90pt; width:96pt; height:44pt;"></div>
+  <div class="fl" style="left:60pt; top:100pt; width:96pt;"><p>Point cloud<br>voxelization</p></div>
+  <div class="abs" style="left:158pt; top:104pt;"><p class="blue" style="font-size:16pt; font-weight:bold;">&#8594;</p></div>
+  <div class="flow" style="left:178pt; top:90pt; width:110pt; height:44pt; background:#1A56DB;"></div>
+  <div class="fl" style="left:178pt; top:100pt; width:110pt;"><p>Sparse 3D conv<br>feature pyramid</p></div>
+  <div class="abs" style="left:290pt; top:104pt;"><p class="blue" style="font-size:16pt; font-weight:bold;">&#8594;</p></div>
+  <div class="flow" style="left:310pt; top:90pt; width:100pt; height:44pt; background:#17A2B8;"></div>
+  <div class="fl" style="left:310pt; top:100pt; width:100pt;"><p>FPS keypoints<br>+ VSA module</p></div>
+  <div class="abs" style="left:412pt; top:104pt;"><p class="teal" style="font-size:16pt; font-weight:bold;">&#8594;</p></div>
+  <div class="flow" style="left:432pt; top:90pt; width:110pt; height:44pt; background:#E8833A;"></div>
+  <div class="fl" style="left:432pt; top:100pt; width:110pt;"><p>Attention fusion<br>hybrid features</p></div>
+
+  <!-- left: 3D geometry -->
+  <div class="card barL" style="left:60pt; top:150pt; width:288pt; height:96pt; padding:9pt 13pt;">
+    <p class="ctitle" style="font-size:13pt;">3D geometric structural features</p>
+    <ul style="margin-top:4pt; font-size:10pt;">
+      <li>Modified <b>Voxel Set Abstraction (VSA)</b> aggregates neighbouring voxel features per keypoint</li>
+      <li>PointNet + max-pool → multi-scale geometry, combined with raw &amp; BEV features</li>
+    </ul>
+  </div>
+  <!-- left bottom: 2D semantics -->
+  <div class="card barT" style="left:60pt; top:254pt; width:288pt; height:82pt; padding:9pt 13pt;">
+    <p class="ctitle" style="font-size:13pt;">2D semantic augmentation</p>
+    <ul style="margin-top:4pt; font-size:10pt;">
+      <li>Keypoints re-projected to image → bilinear-sampled DINOv2 semantics</li>
+      <li>Attention focuses on <b class="teal">buildings &amp; landmarks</b>, suppresses dynamic distractors</li>
+    </ul>
+  </div>
+
+  <!-- right: equations -->
+  <div class="abs" style="left:360pt; top:150pt; width:300pt;"><p class="ctitle" style="font-size:12.5pt;">Key formulation</p></div>
+  <div class="eqbox" style="left:360pt; top:172pt; width:300pt; height:44pt;">
+    <div class="eq" style="left:12pt; top:8pt;"><p>f<sub>gi</sub> = MLP( [ f<sup>pv</sup><sub>i</sub> , f<sup>raw</sup><sub>i</sub> , f<sup>bev</sup><sub>i</sub> ] )</p></div>
+    <div class="eqn" style="left:12pt; top:26pt;"><p>keypoint geometric structural feature</p></div>
+  </div>
+  <div class="eqbox" style="left:360pt; top:222pt; width:300pt; height:44pt; border-left-color:#1A56DB;">
+    <div class="eq" style="left:12pt; top:8pt;"><p>f<sub>si</sub> = FC( bilinear_sample( proj(kp<sub>i</sub>) ) )</p></div>
+    <div class="eqn" style="left:12pt; top:26pt;"><p>2D semantic feature of keypoint</p></div>
+  </div>
+  <div class="eqbox" style="left:360pt; top:272pt; width:300pt; height:46pt; border-left-color:#E8833A;">
+    <div class="eq" style="left:12pt; top:9pt;"><p>f&nbsp;* <sub>ri</sub> = self_attention( concat[ f<sub>gi</sub> , f<sub>si</sub> ] )</p></div>
+    <div class="eqn" style="left:12pt; top:27pt;"><p>fused N×D hybrid 2D-3D features</p></div>
+  </div>
+  <div class="pagenum"><p>8</p></div>
+</body></html>

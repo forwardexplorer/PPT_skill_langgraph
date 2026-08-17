@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+body { background:#1F3864; }
+.bg { position:absolute; left:0; top:0; width:720pt; height:405pt; }
+.mtitle { position:absolute; left:60pt; top:34pt; color:#ffffff; font-size:28pt; font-weight:bold; }
+.mrule { position:absolute; left:62pt; top:72pt; width:56pt; height:4pt; background:#8AB4F8; }
+.cardw { position:absolute; background:rgba(255,255,255,0.95); border-radius:8pt; }
+.thanks { position:absolute; left:60pt; bottom:16pt; color:#dbe5fb; font-size:10.5pt; width:600pt; }
+</style></head>
+<body>
+  <img class="bg" src="../assets/bg_thanks.png">
+  <div class="mtitle"><h1>Conclusion &amp; Future Work</h1></div>
+  <div class="mrule"></div>
+
+  <!-- contributions recap -->
+  <div class="cardw" style="left:60pt; top:90pt; width:290pt; height:124pt; padding:9pt 14pt; border-left:5pt solid #2E9E5B;">
+    <p class="ctitle" style="font-size:14pt;">What GE-VPR delivers</p>
+    <ul style="margin-top:5pt; font-size:10.5pt; line-height:1.28;">
+      <li>Purely vision-based VPR enhanced by <b class="green">stable 3D geometric structure</b></li>
+      <li>2D-3D hybrid augmentation + descriptor fine-tuning boosts <b>any 2D backbone</b></li>
+      <li>Robust to viewpoint, illumination &amp; weather variation in urban traffic</li>
+    </ul>
+  </div>
+
+  <!-- results recap -->
+  <div class="cardw" style="left:60pt; top:222pt; width:290pt; height:118pt; padding:9pt 14pt; border-left:5pt solid #1A56DB;">
+    <p class="ctitle" style="font-size:14pt;">Validated performance</p>
+    <ul style="margin-top:5pt; font-size:10.5pt; line-height:1.28;">
+      <li><b class="blue">+5% overall recall</b>, up to +7% under environmental variation</li>
+      <li>Trajectory error cut from <b>367.5 m &rarr; 6.5 m</b> ATE</li>
+      <li>Retrieval within 2 m; robust under 80% point-cloud loss</li>
+    </ul>
+  </div>
+
+  <!-- future work -->
+  <div class="cardw" style="left:370pt; top:92pt; width:290pt; height:246pt; padding:10pt 14pt; border-left:5pt solid #E8833A;">
+    <p class="ctitle" style="font-size:14pt;">Future directions</p>
+    <div class="abs" style="left:14pt; top:38pt; width:262pt;">
+      <p class="orange" style="font-size:12pt; font-weight:bold;">Advanced 3D perception</p>
+      <p class="body" style="font-size:10.5pt;">Foundation models that natively integrate 2D &amp; 3D perceptual features.</p></div>
+    <div class="abs" style="left:14pt; top:100pt; width:262pt;">
+      <p class="orange" style="font-size:12pt; font-weight:bold;">Reverse loop closure</p>
+      <p class="body" style="font-size:10.5pt;">Bi-directional route matching under 180&deg; perspective changes.</p></div>
+    <div class="abs" style="left:14pt; top:162pt; width:262pt;">
+      <p class="orange" style="font-size:12pt; font-weight:bold;">Complete SLAM system</p>
+      <p class="body" style="font-size:10.5pt;">Integrate GE-VPR into dense semantic VO for robust, next-generation intelligent-vehicle navigation.</p></div>
+  </div>
+
+  <div class="thanks"><p>Supported by the National Key R&amp;D Program of China (2023YFB4302600) and NSFC (52172334, 52131202).&nbsp;&nbsp;Thank you!</p></div>
+</body></html>

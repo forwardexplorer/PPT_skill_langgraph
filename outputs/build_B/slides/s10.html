@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+.lead { position:absolute; left:60pt; top:56pt; width:600pt; color:#1F3864; font-size:14.5pt; font-weight:bold; }
+.kv { position:absolute; font-size:10pt; }
+.chip { position:absolute; background:#eef2fb; border-radius:10pt; padding:3pt 9pt; color:#1F3864; font-size:9.5pt; font-weight:bold; }
+</style></head>
+<body>
+  <div class="hband"></div><div class="hnum"><p>04</p></div>
+  <div class="htitle"><p>Simulation Setup</p></div>
+  <div class="hsub"><p>Datasets · Metrics · Config</p></div>
+
+  <div class="lead"><p>Evaluated on challenging urban driving datasets with intra- and cross-dataset protocols</p></div>
+
+  <!-- dataset 1 -->
+  <div class="card barL" style="left:60pt; top:88pt; width:290pt; height:118pt; padding:9pt 13pt;">
+    <img class="icn" src="../assets/ic_road.png" style="left:256pt; top:9pt; width:22pt; height:22pt;">
+    <p class="ctitle" style="font-size:13pt;">Oxford RobotCar</p>
+    <ul style="margin-top:4pt; font-size:10pt;">
+      <li>Real urban route, &gt;100 repetitions over 1 year, ~1000 km</li>
+      <li>Diverse conditions: seasons, day/night, weather, dynamics</li>
+      <li>5 sequences; first 2.5 km; GPS ground-truth loops (&tau;<sub>pos</sub>=10 m, &tau;<sub>neg</sub>=25 m)</li>
+    </ul>
+  </div>
+
+  <!-- dataset 2 -->
+  <div class="card barT" style="left:60pt; top:214pt; width:290pt; height:122pt; padding:9pt 13pt;">
+    <img class="icn" src="../assets/ic_ar.png" style="left:256pt; top:9pt; width:22pt; height:22pt;">
+    <p class="ctitle" style="font-size:13pt;">Virtual KITTI 2</p>
+    <ul style="margin-top:4pt; font-size:10pt;">
+      <li>Synthetic driving, sequence 1, five conditions</li>
+      <li><b>Viewpoint set</b>: clone, 15&deg;-left, 15&deg;-right</li>
+      <li><b>Environment set</b>: clone, foggy, rainy</li>
+      <li>Used for challenging <b class="teal">cross-dataset</b> generalization tests</li>
+    </ul>
+  </div>
+
+  <!-- implementation -->
+  <div class="card barO" style="left:362pt; top:88pt; width:298pt; height:150pt; padding:9pt 13pt;">
+    <img class="icn" src="../assets/ic_cogs.png" style="left:264pt; top:9pt; width:22pt; height:22pt;">
+    <p class="ctitle" style="font-size:13pt;">Implementation details</p>
+    <div class="kv" style="left:14pt; top:40pt; width:270pt;"><p><b>Backbone:</b> DINOv2 ViT-B/14, D = 768 · image 224&times;224</p></div>
+    <div class="kv" style="left:14pt; top:58pt; width:270pt;"><p><b>Hybrid dims:</b> D<sub>g</sub> = 640, D<sub>s</sub> = 128 · keypoints N = 256</p></div>
+    <div class="kv" style="left:14pt; top:76pt; width:270pt;"><p><b>NetVLAD:</b> K = 4 · output global descriptor G = 4096</p></div>
+    <div class="kv" style="left:14pt; top:94pt; width:270pt;"><p><b>Loss:</b> MS (&alpha;=1, &beta;=50, &lambda;=0); 2 pos / 4 neg per anchor</p></div>
+    <div class="kv" style="left:14pt; top:112pt; width:270pt;"><p><b>Optimizer:</b> Adam, lr 5e-5, batch 8, 50 epochs · RTX-4090D</p></div>
+  </div>
+
+  <!-- metrics + keyframes -->
+  <div class="card barG" style="left:362pt; top:246pt; width:298pt; height:90pt; padding:9pt 13pt;">
+    <img class="icn" src="../assets/ic_target.png" style="left:264pt; top:9pt; width:22pt; height:22pt;">
+    <p class="ctitle" style="font-size:13pt;">Evaluation metrics</p>
+    <ul style="margin-top:4pt; font-size:10pt;">
+      <li><b class="green">Recall@N (R@N)</b> — loop closure detection reliability</li>
+      <li><b>R<sub>p100</sub></b> — recall at 100% precision, critical for SLAM</li>
+      <li><b>ATE</b> — absolute trajectory error for localization accuracy</li>
+    </ul>
+  </div>
+  <div class="pagenum"><p>10</p></div>
+</body></html>

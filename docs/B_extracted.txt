@@ -1,0 +1,1666 @@
+===== PAGE 1 =====
+IEEE TRANSACTIONS ON INTELLIGENT TRANSPORTATION SYSTEMS, VOL. 26, NO. 11, NOVEMBER 2025
+18553
+Robust Global Localization for Urban Autonomous
+Vehicles via 3D Geometric-Enhanced Visual
+Place Recognition
+Junpeng Shang , Yue Liu, Yun Xu, Jun Xiao , and Dongfang Ma , Member, IEEE
+Abstract— Accurate and robust long-term global localization is
+a critical challenge for autonomous vehicles operating in complex
+urban transportation systems, where GPS signals are often unre-
+liable and visual/inertial odometry suffers from inevitable error
+accumulation. Visual Place Recognition (VPR) offers a crucial
+solution by detecting loop closures to mitigate trajectory drift, but
+its performance severely degrades under complex urban traffic
+scenarios, such as drastic changes in viewpoint, illumination,
+and weather. To address these limitations, we propose the 3D
+Geometric feature Enhanced VPR (GE-VPR), a novel framework
+that improves the robustness of vehicular global localization. As a
+purely vision-based system, GE-VPR reconstruct 3D point clouds
+through dense simultaneous localization and mapping. A 3D
+geometric feature extraction network is designed to obtain the
+stable structural features of the point clouds, and a 2D-3D hybrid
+network is then developed to further augment these 3D features
+with 2D semantics. Additionally, a descriptor refinement strategy
+is proposed to fine-tune the raw 2D descriptors by aggregating
+the most relevant hybrid structural features, thus effectively
+fusing rich 2D appearance, color, and semantic information with
+stable 3D geometry. Extensive experiments on challenging urban
+autonomous driving datasets demonstrate that GE-VPR signifi-
+cantly improves vehicle localization accuracy and robustness. The
+overall recognition recall is increased by more than 5%, and
+the positioning accuracy is significantly improved in practical
+scenarios, demonstrating its potential as an effective solution to
+improve the safety and reliability of vehicular localization in
+autonomous navigation systems.
+Index Terms— Visual place recognition, loop closure detection,
+autonomous navigation systems, vehicular localization, intelligent
+perception.
+I. INTRODUCTION
+A
+CCURATE and robust localization is a critical challenge
+for the long-term autonomy and safety of robots [1] and
+Received 5 December 2024; revised 27 April 2025 and 5 July 2025;
+accepted 14 July 2025. Date of publication 22 July 2025; date of current ver-
+sion 3 November 2025. This work was supported in part by the National Key
+Research and Development Program of China under Grant 2023YFB4302600
+and in part by the National Natural Science Foundation of China under Grant
+52172334 and Grant 52131202. The Associate Editor for this article was
+C. Wang. (Corresponding author: Dongfang Ma.)
+Junpeng Shang, Yue Liu, and Yun Xu are with the State Key Laboratory of
+Ocean Sensing and Ocean College, Zhejiang University, Zhoushan 316021,
+China (e-mail: jpshang@zju.edu.cn; l.yue@zju.edu.cn; xu_yun@zju.edu.cn).
+Jun Xiao is with the College of Computer Science, Zhejiang University,
+Hangzhou 310027, China (e-mail: junx@cs.zju.edu.cn).
+Dongfang Ma is with the State Key Laboratory of Ocean Sensing and
+the Ocean College, Zhejiang University, Zhoushan 316021, China, and also
+with the Research Center of Artificial Intelligence, Peng Cheng Laboratory,
+Shenzhen 518055, China (e-mail: mdf2004@zju.edu.cn).
+Digital Object Identifier 10.1109/TITS.2025.3590549
+intelligent transportation systems (ITS) [2], [3], [4]. Particu-
+larly for autonomous vehicles in complex urban environments,
+where GPS signals can be unreliable [5], [6] and the visual
+or inertial odometry foundational to Simultaneous Localiza-
+tion and Mapping (SLAM) front-ends inevitably suffers from
+error accumulation during long-term operations [3]. These
+limitations often result in incorrect state estimations, causing
+significant trajectory drift in autonomous navigation sys-
+tems [3], [7], which can severely impair transportation system
+performance and even lead to catastrophic outcomes. Visual
+Place Recognition (VPR) is a key component of global local-
+ization technology that can address the aforementioned issues
+by comparing the visual similarity of current and historical
+data to detect loop closures and provide critical re-localization
+constraints [8], [9], [10], [11], [12]. By establishing long-
+term associations between the perceptual information, VPR
+serves as a fundamental global re-localization mechanism,
+eliminating cumulative tracking errors and improving the
+long-term localization robustness, reliability, and overall intel-
+ligence of autonomous vehicles in practical urban navigation
+scenarios [2], [13].
+In recent years, rapid advances in intelligent perception
+and robotics have facilitated significant developments in VPR
+research. Existing VPR methods typically extract local or
+global visual descriptors from images of the surrounding
+environment. The topological associations, i.e., loop closures
+between locations can be obtained by comparing the current
+descriptors with those in the local database, and thus the
+current geographical location can be approximately deter-
+mined. The mainstream VPR methodologies have evolved
+from traditional handcrafted feature-based schemes [14], [15]
+to those leveraging deep neural networks for higher-level
+visual feature extraction and aggregation [16], [17], [18], [19].
+Moreover, existing VPR models have further benefited from
+the advent of visual foundation models, such as CLIP [20]
+and DINOv2 [21]. These emerging models have demon-
+strated exceptional cross-domain generalization capabilities
+and enriched visual representations, achieving continuous
+breakthroughs in the VPR performance under general scenar-
+ios [22], [23], [24], [25]. However, the practical application
+of existing VPR methods in real-world transportation is often
+hindered by their sensitivity to perceptual variations. The
+visual appearance of an urban environment can be significantly
+altered by factors common in daily traffic, such as severe view-
+point changes (e.g., from lane shifts or taking different routes),
+1558-0016 © 2025 IEEE. All rights reserved, including rights for text and data mining, and training of artificial intelligence
+and similar technologies. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 2 =====
+18554
+IEEE TRANSACTIONS ON INTELLIGENT TRANSPORTATION SYSTEMS, VOL. 26, NO. 11, NOVEMBER 2025
+Fig. 1.
+Framework of the proposed GE-VPR. It is built on the original 2D VPR backbone and extracts geometric structural features of the 3D point cloud
+from the dense SLAM front-end. Subsequently, the highly aggregated hybrid 2D-3D features are used to fine-tune and adjust the raw 2D descriptors. The
+final global descriptor, enhanced by the 3D geometric structure features, exhibits superior performance and increased robustness in challenging scenarios.
+illumination variations (e.g., day-night transitions), adverse
+weather conditions (e.g., rain and fog), and dynamic inter-
+ference from stochastic vehicles and pedestrians [26], [27].
+These factors can cause perceptual aliasing and bias [3],
+[8], [13], [26], degrading the performance and reliability of
+current VPR systems. Developing better strategies to address
+these ITS-specific challenges remains a major focus of VPR
+research.
+In contrast, when humans observe the surrounding envi-
+ronment, we can very easily recognize places with high
+accuracy, even under challenging conditions such as day-night
+transitions, seasonal changes, and variations in the perspective
+or viewpoint. This is largely because the human intelligence
+does not merely perceive the two-dimensional (2D) appearance
+of the images, but can also achieve a deeper understanding
+by extracting its underlying three-dimensional (3D) geometric
+structure features [28]. The 3D geometric structure of the
+environment is considerably more stable compared to the
+2D appearance features [29]: environmental variations such
+as lighting conditions do not alter the geometric positions
+of the point cloud, and the geometric structure features in
+the 3D space can compensate for the effects of viewpoint
+and perspective changes in the VPR tasks. Many 3D point
+cloud based place recognition methods [30], [31] have been
+proposed that benefit from the aforementioned advantages of
+3D structural features, demonstrating exceptional performance
+in challenging practical application scenarios. However, these
+approaches predominantly use high-precision 3D sensors, such
+as LiDAR or RGB-D cameras. Furthermore, while effec-
+tive at leveraging 3D geometry, they often overlook critical
+environmental information, including visual appearance and
+semantic cues [32], which are readily available from 2D
+images. Recently, rapid advancements in computer vision have
+led to a growing recognition of the complementary nature
+between 2D and 3D modalities. An increasing amount of
+research has began to focus on integrating 3D information
+into various 2D visual perception tasks, such as object detec-
+tion and semantic segmentation [28], [33], [34]. Inspired by
+these works, this study aims to exploit the performance gains
+that the 3D features can bring to traditional 2D VPR meth-
+ods and develop a more effective approach for injecting 3D
+perceptual awareness into the VPR tasks.
+We propose the 3D Geometric feature Enhanced VPR
+(GE-VPR), a novel framework designed to improve the
+performance and robustness of vehicular global localization
+in various challenging urban environments. It is a purely
+vision-based place recognition architecture that effectively
+integrates and aggregates both 2D visual and 3D geomet-
+ric features. Fig. 1 illustrates its architectural diagram. The
+proposed method extracts the 3D-RGB point clouds from
+the input 2D image frames through the SLAM front-end.
+A point cloud feature extraction network is designed to obtain
+3D geometric features of the current environment. Subse-
+quently, the 3D structural features are fused and augmented
+with 2D semantic features to construct a highly aggregated
+hybrid 2D-3D descriptor modifier. The modifier leverages
+the complementary advantages of 2D and 3D features by
+effectively adjusting and fine-tuning the raw descriptors from
+the 2D VPR backbone. This enables the stable 3D geometry
+to effectively supplement the rich 2D information, resulting in
+a final global descriptor that is highly resilient to perceptual
+changes common in complex urban traffic. Consequently, this
+architecture not only improves the performance of current 2D
+VPR models, but also makes them more robust in a variety of
+challenging environments.
+This work aims to contribute to the development of more
+robust and reliable vehicular localization in autonomous nav-
+igation systems. The main novel contributions of this paper
+can be summarized as follows:
+1) This paper proposes GE-VPR, a purely vision-based
+place recognition framework that improves the perfor-
+mance and robustness of vehicular global localization
+by combining rich 2D visual features with stable and
+robust structural features from 3D point clouds.
+2) A 2D-3D hybrid feature augmentation network is
+designed which effectively fuses and enhances the 3D
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 3 =====
+SHANG et al.: ROBUST GLOBAL LOCALIZATION FOR URBAN AUTONOMOUS VEHICLES
+18555
+geometric structural features with 2D semantics for more
+reliable place recognition in dynamic urban traffic.
+3) A novel descriptor fine-tuning mechanism based on
+hybrid 2D-3D features is introduced. It significantly
+enhances the 3D perception capabilities of conventional
+2D VPR baseline models by incorporating highly aggre-
+gated hybrid structural features.
+4) Extensive qualitative and quantitative experiments on
+benchmark autonomous driving datasets show that
+GE-VPR exhibits superior performance and stronger
+robustness for vehicular localization in a variety of
+practical scenarios, particularly in challenging condi-
+tions involving severe environmental and perspective
+variations.
+The rest of this paper is organized as follows: Section II
+reviews the related work, focusing on 2D VPR, 3D point
+cloud-based place recognition, and multi-modal place recog-
+nition methods. Section III describes the architecture of the
+proposed GE-VPR method, which includes the 2D VPR
+backbone, the 3D hybrid structural feature modifier module,
+and the generation of hybrid 2D-3D descriptors. Section IV
+presents the experimental results from extensive performance
+evaluations and multiple ablation studies. Section V concludes
+the paper and discusses potential future research directions.
+II. RELATED WORKS
+In this work, we use multi-modal place recognition to
+achieve robust global localization for urban autonomous vehi-
+cles. This section provides a brief review of existing place
+recognition techniques. Their development and application will
+be introduced and analyzed, with a focus on three major
+areas: image-based 2D visual place recognition, point cloud-
+based 3D place recognition, and multi-modal place recognition
+methods that combine 2D and 3D information.
+A. 2D Visual Place Recognition
+Because of the widespread use and low cost of cameras
+on vehicles, as well as the availability of rich visual features
+such as color, appearance, and semantics from images, 2D
+VPR techniques are the most commonly used methods for
+vehicular place recognition and localization. Early VPR meth-
+ods mainly utilized handcrafted local features, such as the
+Scale-Invariant Feature Transform (SIFT) [35] and Oriented
+FAST and Rotated BRIEF (ORB) [36], which were aggre-
+gated into global feature representations using methods like
+Bag of Words (BoW) [15] or Vector of Locally Aggregated
+Descriptors (VLAD) [14]. These place recognition approaches
+achieved effective image indexing and retrieval. They were
+widely integrated into pioneering SLAM systems includ-
+ing FAB-MAP [37], LSD-SLAM [38] and ORB-SLAM [9],
+[10], [11], serving as the core mechanism for long-term data
+association in early autonomous navigation systems.
+In recent years, the powerful feature extraction and aggre-
+gation capabilities of deep neural networks have led to
+significant breakthroughs in the VPR performance, making
+deep learning-based VPR frameworks increasingly mainst-
+ream [17]. Arandjelovic et al. first introduced NetVLAD [16],
+which aggregated feature maps generated by feature extraction
+networks such as AlexNet [39], VGG [40] and ResNet [41]
+into a low-dimensional, information-rich global vector, which
+served as the global image descriptor. NetVLAD was widely
+adopted subsequently in many place recognition networks due
+to its exceptional performance [31], [42], [43], [44], [45].
+In addition to NetVLAD and its derivatives, the VPR meth-
+ods based on Generalized Mean pooling (GeM) [46] have
+also been extensively researched and developed. For instance,
+CosPlace [47] and EigenPlaces [18] aggregated the feature
+maps extracted from VGG-16 and ResNet-50 using GeM,
+subsequently feeding the results into a Multi-Layer Per-
+ceptron (MLP) module to generate the image descriptors.
+CricaVPR [23] and SelaVPR [24] employed GeM to aggregate
+the feature maps generated by the fine-tuned visual foun-
+dation model DINOv2 [21]. The aforementioned methods
+performed well in general scenarios by aggregating compact
+yet richly informative visual representations. However, their
+effectiveness may be significantly reduced in the presence of
+variations in environmental conditions or viewpoint changes,
+which occur frequently in daily traffic applications. This
+limitation remains one of the most fundamental constraints
+and challenges for pure 2D VPR methods in achieving reliable
+vehicular global localization.
+B. 3D Point Cloud-Based Place Recognition
+3D place recognition methods capture 3D point clouds of
+the surrounding environment using sensors such as LiDAR
+for urban traffic scenarios [30], [31], [48], [49], [50] and
+RGB-D cameras for indoor scenarios [45]. These methods
+extract local or global features from the point clouds to build
+a descriptor for place recognition and loop closure detection.
+Similar to 2D place recognition, there are two categories
+of the 3D methods: those based on traditional handcrafted
+features and those based on deep learning. For example,
+Steder et al. proposed a 3D LiDAR-based place recognition
+method known as the BoW3D [49], which mirrored the 2D
+BoW approach by extracting handcrafted LinK3D [51] local
+features from point clouds to construct 3D BoW. Giseop et al.
+proposed ScanContext descriptor [30], [50] that constructed
+global descriptors from point clouds for LiDAR-based place
+recognition (LPR).
+An increasing number of 3D methods have recently adopted
+deep learning for descriptor construction. Daniele et al. pre-
+sented LCDNet [31], which extracts LiDAR point cloud
+features using pointvoxel-RCNN (PV-RCNN) [52], and aggre-
+gates them into descriptors using NetVLAD. It achieved
+high-quality LPR, localization, and relative pose estimation in
+urban autonomous driving scenarios. PSE-Match [48] achieves
+viewpoint-free 3D scene recognition by exploiting different
+semantic attributes concurrently through the spherical har-
+monics domain. Unlike 2D visual features, the geometric
+structure of point clouds remains highly stable in the presence
+of time, environmental conditions, or viewpoint variations,
+making 3D point cloud-based vehicle place recognition more
+robust and reliable in a variety of traffic scenarios. How-
+ever, existing 3D networks, such as PV-RCNN [52] and
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 4 =====
+18556
+IEEE TRANSACTIONS ON INTELLIGENT TRANSPORTATION SYSTEMS, VOL. 26, NO. 11, NOVEMBER 2025
+Fig. 2.
+Overview of the proposed GE-VPR architecture. The model consists of a 2D backbone VPR network and a hybrid 3D structural feature descriptor
+refinement network. The original image is fed into the 2D VPR backbone to generate an initial descriptor. The 3D module receives 3D point clouds generated
+by the SLAM front-end. The descriptor refinement network extracts 2D-3D hybrid structural features from the point clouds, producing a highly aggregated
+descriptor modifier, which is then used to adjust and fine-tune the raw 2D descriptor.
+PointNet++ [53], [54], still exhibit performance limitations
+compared to the rapidly advancing 2D visual perception
+networks. The feature maps provided by the aforementioned
+3D networks often lack sufficient crucial information, such as
+environmental semantics and textual appearance [32], which
+in turn limits their overall 3D place recognition performance.
+C. Multi-Modal Place Recognition
+Some methods took advantage of the complementary ben-
+efits of 2D and 3D features by combining them through
+cross-modal data fusion to improve place recognition and
+vehicle localization. The techniques proposed in [55], [56],
+[57], [58], and [59] combined LiDAR and camera data to
+achieve impressive place recognition and vehicular localiza-
+tion under practical urban traffic scenarios. However, these
+approaches are not purely vision-based place recognition
+methods, as they rely on high-precision LiDAR to obtain
+high-quality point clouds of the environment. Oertel et al. [60]
+proposed a novel hybrid VPR framework that achieved place
+recognition based only on visual input by using Structure-
+from-Motion (SfM) to acquire 3D point clouds. It directly
+concatenated the raw descriptors obtained from images and
+point clouds, and used an MLP to generate global descriptors.
+However, the 2D and 3D modules remained isolated from each
+other in this design and the synergy between them was limited,
+which may cause performance degradation due to 2D-3D
+information imbalance [57]. Additionally, the traditional 2D
+and 3D CNNs used in the framework’s architecture constrained
+its ability to fully exploit the potential of the multi-modal
+data. In summary, while 2D and 3D features exhibit inherent
+complementary properties, existing VPR methods still lack the
+ability to fully integrate the cross-modal advantages.
+In this paper, a VPR framework based on hybrid 2D-3D
+features is proposed. The method utilizes 3D point clouds gen-
+erated during visual SLAM to assist VPR tasks. The rich visual
+information available from images and the stable geometric
+structure features from point clouds are effectively fused and
+integrated into hybrid 2D-3D VPR features to fine-tune and
+adjust the raw 2D visual descriptors. Consequently, the pro-
+posed framework can overcome the limitations for traditional
+2D VPR methods in complex urban traffic scenarios with
+challenging environmental or viewpoint variations, achieving
+more robust and accurate vehicular global localization.
+III. METHOD
+In this section, we provide a detailed introduction to our
+proposed framework, GE-VPR, which is specifically designed
+to achieve robust vehicular global localization through 2D-3D
+feature fusion. The central idea behind this framework is to
+overcome the limitations of traditional 2D VPR in complex
+urban traffic scenes by leveraging the inherent stability of 3D
+geometric structures. Fig. 2 illustrates the model architecture,
+which primarily consists of a 2D VPR backbone network
+and a hybrid 3D feature descriptor refinement network. The
+2D backbone is designed for extracting versatile 2D visual
+features, including color, appearance, and semantics from
+images, which are subsequently aggregated into a raw image
+descriptor. On the other hand, the hybrid 3D descriptor refine-
+ment network uses the 3D point clouds generated by dense
+VO [61], [62] to extract stable geometric structure features
+of the environment. To further enhance the quality of the
+structural features, we augment the 3D geometric features
+with 2D semantic information, forming augmented hybrid
+structural features. Subsequently, these hybrid 2D-3D features
+are highly aggregated to produce a descriptor modifier, which
+fine-tunes and adjusts the initial 2D descriptor, significantly
+improving the performance compared to the 2D baseline
+network. In the following section, we provide details of the
+network structure, data processing, loss function, and training
+strategy of each module.
+A. 2D VPR Backbone Network
+In the proposed GE-VPR architecture, the 2D backbone
+recognition module generates an initial global descriptor of
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 5 =====
+SHANG et al.: ROBUST GLOBAL LOCALIZATION FOR URBAN AUTONOMOUS VEHICLES
+18557
+the environment by primarily aggregating rich visual features
+extracted from 2D images. The quality of this raw descriptor
+determines the baseline performance of the entire fusion
+model. Thus, the design of a high-performance 2D backbone
+network is crucial. Recent advanced works [22], [23], [24]
+introduced the powerful DINOv2 [21] visual foundation model
+for effective VPR feature extraction, and achieved impressive
+VPR performance. We adopt the fine-tuned DINOv2 model
+proposed in [23], and combine it with multi-level GeM to
+extract and aggregate 2D features, thereby achieving a great
+baseline VPR performance. The detailed introduction of our
+2D backbone is provided as follows.
+A VPR task-specific DINOv2 model is employed in the
+feature extraction stage to obtain the feature map of the image.
+This model employs the Vision Transformer (ViT) [63] to
+extract general visual features. Initially, the input RGB image
+are normalized into a tensor of size H × W × 3. The image
+is then divided into P × P sized patches to form image block
+sequences, where each patch x p is flattened and projected into
+a D-length vector through linear projection E. A learnable
+classification token xcls is included at the beginning of the
+projected image block sequence and combined with learnable
+position embeddings E pos, which constitutes the original input
+for the ViT given as
+z0 = [xcls; x1
+pE; x2
+pE; . . . ; x N
+p E] + E pos,
+E ∈R(P2×C)×D,
+E pos ∈R(N+1)×D.
+(1)
+Subsequently, the embeddings are fed into L consecutive
+transformer encoder blocks, which consist of multi-head atten-
+tion (MHA), MLP, and Layer Normalization (LN) described
+as follows:
+z′
+i = MHA(LN(zi−1)) + zi−1,
+(2)
+zi = MLP(LN(z′
+i)) + z′
+i,
+(3)
+where i = 1, . . . L. Based on the above ViT module, the
+DINOv2 foundation model is pre-trained on a large-scale
+dataset with self-supervised strategy, which enables it to
+extract rich general visual features from the input images.
+To further unleash the task-specific performance of the
+pre-trained foundation model for VPR, a lightweight multi-
+scale convolutional adapter [23] is introduced to the original
+DINOv2 model. This adapter module enhances and boosts the
+model’s performance for the VPR tasks. The integration of this
+module modifies the ViT structure and results in the following
+change to equation (3):
+zi = MLP(LN(z′
+i)) + s · Adapter(LN(z′
+i)) + z′
+i,
+(4)
+where s is a scaling factor. Fig. 3 shows the architecture
+of the adapter, which is comprised of up-projection, multi-
+scale convolution, down-projection, and skip connections. The
+pre-trained ViT model parameters remain frozen during the
+training process, while only the lightweight adaptation module
+parameters are trained, enabling fine-tuning for task-specific
+VPR performance.
+The above fine-tuned DINOv2 model extracts feature maps
+with dimensions B×W × H × D from the input images. In the
+feature aggregation stage, the feature map is further aggregated
+Fig. 3.
+Diagram of the adapted ViT module. A lightweight, multi-scale
+convolutional adapter is applied to pre-trained ViT for fine-tuning, enhancing
+its adaptability for VPR tasks.
+by a multi-level (1×1, 2×2, and 3×3) GeM pooling module,
+which results in a 14 × D-dimensional feature encoding.
+Lastly, to concentrate the aggregated features on the VPR
+tasks, we apply self-attention to enhance the feature encoding,
+which is subsequently used as the initial descriptor for the 2D
+module. The raw descriptor is powerful in general scenarios.
+However, it still susceptible to the illumination, weather, and
+viewpoint variations common in daily vehicle operation, which
+motivates the need for 3D geometric enhancement.
+B. Descriptor Refinement Network Based on Hybrid
+2D-3D Features
+To enrich the raw 2D descriptors with the geometric struc-
+tural features from the point clouds, some traditional 2D-3D
+fusion methods [56], [60] directly concatenate 2D and 3D
+descriptors with equal weighting to form a global descriptor.
+However, this simple concatenation strategy is not suitable
+for all VPR networks. Especially, for low quality 3D point
+cloud descriptors, a direct concatenation with high-quality 2D
+descriptors might degrade the overall performance. In this
+paper, the 3D point clouds from the SLAM front-end have
+certain limitations in both quality and accuracy. Additionally,
+the 3D network often extracts inadequate environmental fea-
+tures, such as semantics, compared to advanced visual models
+like DINOv2, which results in a further reduction of the
+3D descriptor quality. Consequently, a simple concatenation
+strategy at the descriptor level is ineffective for many advanced
+VPR networks and may even lead to an undesired deterioration
+in the overall performance, as demonstrated in Section VI.D.
+In this paper, we also aim to effectively leverage 3D
+information to assist VPR tasks. However, unlike the afore-
+mentioned frameworks, GE-VPR does not rely solely on the
+direct addition of 3D features. Instead, it effectively integrates
+the complementary features between 2D images and 3D point
+clouds by using a descriptor refinement network based on
+hybrid 2D-3D features. This modification addresses the afore-
+mentioned issues in two ways. On one hand, this method
+performs 2D-3D feature-level fusion instead of relying on a
+simple descriptor-level concatenation. Specifically, a hybrid
+structural feature extraction module is designed to fuse 3D
+voxel features with 2D semantics, which enhance the per-
+formance by forming higher-quality 2D-3D hybrid structural
+feature encodings. On the other hand, the hybrid feature encod-
+ings are highly aggregated into a descriptor modifier instead of
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 6 =====
+18558
+IEEE TRANSACTIONS ON INTELLIGENT TRANSPORTATION SYSTEMS, VOL. 26, NO. 11, NOVEMBER 2025
+concatenating them with equal weights. The highly aggregated
+hybrid features ensure that the raw 2D descriptors play a
+complementary and fine-tuning role, rather than deteriorating
+the overall performance. These strategies enhance and augment
+the 2D VPR backbone by fully integrating the 3D geometric
+and structural information, ensuring effective assistance to
+the baseline model. In the following section, our proposed
+descriptor refinement network is introduced in detail.
+1) Pre-Processing of the 3D Point Clouds: As a purely
+vision-based place recognition system, the proposed frame-
+work receives point clouds directly from the SLAM front-end
+and does not rely on additional sensors such as the LiDAR.
+The point clouds are generated as follows: the front-end of
+a dense SLAM system [61], [62] outputs an inverse depth
+map of the image. The inverse depth of each pixel is used
+to back-project the 2D image into a 3D point cloud of the
+environment. The 3D coordinates corresponding to each pixel
+in the image are given by
+
+
+Xi
+Yi
+Zi
+
+=
+1
+Zinvi
+K −1
+
+
+ui
+vi
+1
+
+, i = 1, . . . , H × W
+(5)
+where Zinv is the inverse depth of the pixel (u, v) in the depth
+map, and K is the camera intrinsic matrix.
+This inverse projection process projects each pixel of the 2D
+image into 3D space, which allows the generation of the 3D
+point cloud of the environment P∗∈R(H×W)×6. Each point
+in the point cloud contains six-dimensional features: geometric
+information (X, Y, Z) and color information (R, G, B). Range
+constraints are applied on the X, Y, and Z axes to filter the
+point cloud and remove the outliers that have large projection
+deviations, such as distant or sky points. The final point
+cloud P ∈RJ×6, consisting of J points, is used as input
+for subsequent modules. Note that the entire point cloud
+generation process can be considered as an integral part of the
+SLAM’s mapping process. As the proposed method extracts
+3D structural features from the intermediate SLAM data, the
+generation and pre-processing of the 3D point cloud do not
+involve any additional computational or memory overhead.
+2) Hybrid 2D-3D Structural Feature Extraction: A hybrid
+2D-3D structural feature extraction network is designed to
+effectively exploit the potentially useful information contained
+in the 3D point cloud data for the 2D VPR task. The designed
+network further enhances and complements the structural
+features of the point cloud with 2D semantics, and generates
+higher-quality hybrid 2D-3D features that can effectively assist
+the VPR task. In this hybrid feature representation: 3D geom-
+etry provides stability against perspective and environmental
+variations; 2D semantics enrich visual details and dynamically
+guide attention to critical regions. Thus, the interplay between
+geometric and semantic information is adaptively balanced.
+The design and implementation of this network are presented
+as follows.
+The hybrid feature extraction network employs sparse 3D
+convolutions to capture the robust geometric structure of
+the static urban infrastructures, which is invariant and sta-
+ble to appearance changes. Subsequently, a modified Voxel
+Set Abstraction (VSA) module based on the keypoint-based
+feature abstraction mechanism [52], [54] is introduced to
+further aggregate and integrate the multi-scale 3D voxel fea-
+tures and the corresponding 2D semantic features. Initially,
+the input point cloud is voxelized to form Lv × Wv × Hv
+voxel grids. The voxel structural features are learned through a
+sparse convolutional voxel CNN pyramid shown in Fig. 3. The
+feature blocks are progressively downsampled using sparse
+convolution with a 2× downsampling rate, which produces
+a multi-scale feature pyramid. The final 8× downsampled
+feature volumes are projected into a bird’s-eye view (BEV)
+to obtain a 2D feature map in the BEV perspective.
+The feature pyramid obtained from the aforementioned
+process contains rich geometric structural information from the
+point cloud. To further improve the extraction and aggregation
+of the 3D structural features using 2D semantic features, the
+VSA module is modified as depicted in the dashed box in
+Fig. 2. First, N keypoints are uniformly sampled in space
+from the point cloud using the Farthest Point Sampling (FPS)
+algorithm. We then map each keypoint into both the 3D voxel
+feature pyramid and the 2D feature map generated by the
+DINOv2, resulting in the extraction of 3D structural features
+and 2D semantic features, respectively. For the 3D structural
+features, the modified VSA module aggregates the neighboring
+3D voxel features within the distance of each keypoint to
+capture its local geometry as follows:
+Sl
+i =
+
+
+
+h
+f voxl
+j; vl
+j −kpi
+iT
+
+vl
+j −kpi
+
+2
+< rk,
+∀vl
+j ∈Vl,
+∀f voxl
+j ∈Fl
+
+
+
+,
+(6)
+where Vl =
+
+vl
+1, . . . , vl
+N
+	
+denotes the level of the feature pyra-
+mid, and Fl =
+
+f voxl
+1, . . . , f voxl
+N
+	
+represent the coordinate
+set and voxel feature set of the l-th level feature pyramid,
+respectively, and kpi is the 3D coordinate of the i-th keypoint.
+Once the neighboring voxel feature set of each keypoint is
+obtained, we further extract the geometric features through
+a PointNet [53] module, which is shown by the following
+expression:
+f l
+i = max pool(MLP(M(Sl
+i )))
+(7)
+where M(·) denotes random sampling from the set of the
+neighboring voxel features. Subsequently, the VSA module
+will extract multi-scale structural features f pv
+i
+from the 3D
+feature pyramid. We combine them with the original point
+cloud features f raw
+i
+and the corresponding features f bev
+i
+from
+the BEV map to construct the keypoint structural features as
+follows:
+f kp
+i
+= [ f pv
+i
+, f raw
+i
+, f bev
+i
+].
+(8)
+The keypoint features will be fed into the MLP to obtain
+Dg-dimensional geometric structural features of the point
+cloud:
+f gi = MLP( f kp
+i
+).
+(9)
+Additionally, to augment scene understanding, we combine
+these stable geometric features with 2D semantic infor-
+mation. This enables the model to distinguish between
+geometrically
+similar
+but
+semantically
+distinct
+locations
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 7 =====
+SHANG et al.: ROBUST GLOBAL LOCALIZATION FOR URBAN AUTONOMOUS VEHICLES
+18559
+(for example, two different intersections) and concentrate
+attention on VPR-relevant landmarks while ignoring dynamic
+distractions, such as other vehicles or pedestrians. In this
+process, the key points are initially projected back onto the
+original image using camera intrinsics to obtain their 2D coor-
+dinates. Thereby, we extract the corresponding 2D semantic
+features of dimension Ds from the 2D feature map using
+bilinear interpolation and a fully connected (FC) layer. This
+process is described as follows:
+f si = FC(bilinear sample(proj(kpi))).
+(10)
+The 2D semantic features of the keypoints and the 3D struc-
+tural features are concatenated together and fused through
+a self-attention module. This operation produces the final
+N × D-dimensional hybrid 2D-3D features, which can be
+written as
+f r∗
+i = self attention(concat([ f gi, f si])).
+(11)
+The hybrid 2D-3D features enhanced through the above fusion
+process contain both extensive keypoint structural informa-
+tion and semantic information. Attention-based feature fusion
+enables the model to focus on regions such as buildings,
+landmarks, and vegetation, which are more critical for the
+VPR tasks, while assigning lower attention on elements like
+dynamic vehicles, pedestrians, and road surfaces, which either
+contribute minimally or even introduce negative interference
+to the overall performance. This selective focus effectively
+enhances the VPR performance and global localization capa-
+bility of the point cloud’s hybrid structural features.
+3) Aggregation of the Hybrid Structural Features: The
+features obtained in the previous step are still redundant and
+contain certain negative interference to the initial 2D perfor-
+mance. To form a more compact and effective environmental
+representation, the hybrid structural features should be further
+aggregated into a descriptor modifier. The high-level aggrega-
+tion is hereby achieved through a NetVLAD module, which
+aggregates the feature encoding of dimensions N × D into a
+descriptor modifier of dimension K × D. During the feature
+aggregation process, initially K learnable cluster centers are
+generated as {c1, . . . , cK } , ck ∈RD. For each keypoint, the
+weight corresponding to its distance from the k-th cluster
+center is determined by a soft assignment:
+ak
+ f r∗
+i
+
+=
+ewT
+k f r∗
+i +bk
+PK
+k′=1 ewT
+k′ f r∗
+i +bk′ .
+(12)
+The final aggregated hybrid feature descriptor is obtained by
+computing a weighted sum of the distances between the hybrid
+2D-3D keypoint features and the assigned cluster centers:
+Vk
+ F R∗
+=
+N
+X
+i=1
+ak
+ f r∗
+i
+  f r∗
+i −ck
+
+.
+(13)
+In this paper, the generated descriptor modifier aims to select
+and distill the most relevant hybrid structural features of the
+3D point cloud to fine-tune and adjust the raw descriptor
+from the 2D module. Therefore, unlike traditional 3D place
+recognition networks where the NetVLAD module commonly
+employs 64 cluster centers [31], [45], we highly aggregate the
+hybrid features. The cluster number K should be substantially
+reduced (K ≪64) to ensure that the descriptor modifier
+retains the most helpful VPR structural features without intro-
+ducing any considerable negative interference information.
+This reduction ensures that the final descriptor modifier, with
+a highly aggregated dimension, effectively fine-tunes and
+complements the raw 2D descriptor rather than excessively
+affecting its initial performance while forming the global
+descriptor.
+C. Geometric Feature Enhanced Global Descriptor
+To effectively fuse 2D and 3D features suitable for efficient,
+large-scale place matching in a vehicle’s map database, it is
+necessary to further reduce the dimensionality and aggregate
+the feature encodings into a global environmental descriptor.
+In prior works [19], [31], [45], modules such as the MLP and
+Context Gating have been widely used for global descriptor
+generation. However, incorporating fully connected networks
+in our model might cause confusion between the multi-
+level 2D feature encodings and the highly aggregated 3D
+feature encodings. This affect can lead to undesired overfitting.
+Therefore, we adopt the Principal Component Analysis (PCA)
+to compress feature dimensions while maintaining the quality
+of the global descriptor. We create a global feature encoding
+Fg by concatenating the 2D raw descriptor F2D ∈R14×D
+and the 3D hybrid feature descriptor modifier F3D ∈RK×D.
+Subsequently, the PCA is applied for dimensionality reduction,
+which preserves only the most critical features and produces
+the final GE global descriptor f (Fg) ∈RG that is used
+for the subsequent VPR and loop closure detection tasks.
+Feeding the feature encodings into the PCA module allows
+the model to autonomously learn and balance between the raw
+2D and refined 3D feature encodings. The critical 2D VPR
+features are retained, while less important or redundant 2D
+features are replaced by more stable 3D structural features.
+This effectively augments the descriptor’s performance and
+robustness in perceptual challenging environments.
+D. Model Training and Loss Function
+In this paper, the VPR model is trained through metric
+learning. During training, positive sample frames and negative
+sample frames are randomly selected for each input frame,
+which includes both the 2D image and its corresponding
+3D point cloud. The global descriptors generated from these
+sample frames are used to compute the multi-similarity (MS)
+loss [64]. The training ensures that the descriptor distances
+between the target frame and its positive samples reduce
+continuously, while those between the target frame and the
+negative samples increase continuously. The MS loss function
+is defined as follows:
+LMS = 1
+B
+B
+X
+i=1
+
+
+
+1
+α log
+
+1 +
+X
+k∈Pi
+e−α(Cik−λ)
+
+
++ 1
+β log
+
+1 +
+X
+k∈Ni
+eβ(Cik−λ)
+
+
+
+
+.
+(14)
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 8 =====
+18560
+IEEE TRANSACTIONS ON INTELLIGENT TRANSPORTATION SYSTEMS, VOL. 26, NO. 11, NOVEMBER 2025
+TABLE I
+STATISTICS OF THE EXPERIMENTAL DATASET
+where B is the frame number of each batch, P and N
+denote the sets of the positive and negative sample frames,
+respectively, α, β and γ are the hyper-parameters, and Cik is
+the cosine distance between the descriptor Di of frame i and
+the descriptor Dk of frame k:
+Cik = 1 −
+Di · Dk
+∥Di∥∥Dk∥.
+(15)
+IV. EXPERIMENTS
+In this section, we train and evaluate the proposed model
+on challenging urban autonomous driving VPR datasets.
+We compare its performance to state-of-the-art methods and
+demonstrate its superior accuracy and robustness for practical
+place recognition and global vehicular localization through
+extensive qualitative and quantitative results. Furthermore,
+we conduct ablation experiments to verify how the hybrid GE
+modifiers improve the performance of different 2D baseline
+descriptors in the VPR tasks. These experiments highlight the
+complementary nature between the hybrid GE features and
+traditional 2D VPR features: the highly aggregated hybrid 3D
+structural features generally improve the performance of 2D
+VPR tasks. Last but not least, we present a direct quantitative
+evaluation of long-term trajectory accuracy when GE-VPR
+is used as a global re-localization module for vehicular
+positioning. In the following section, we first introduce the
+datasets used for evaluation, followed by a detailed analysis
+of extensive quantitative and qualitative experimental results.
+A. Datasets
+As our approach requires consecutive sequences of images
+for generating 3D point cloud in the SLAM front-end, we do
+not consider the conventional datasets like the Pitts30k [65] or
+Tokyo24/7 [66], which only contain isolated images. Instead,
+we use two urban autonomous driving datasets to train and
+evaluate our proposed method in challenging yet practical
+urban traffic scenarios: the Oxford RobotCar dataset [67] and
+the Virtual KITTI 2 dataset [68], [69]. We select keyframes
+from the datasets using DROID-SLAM [61] to reduce data
+redundancy and improve the training efficiency, and train and
+test the model on these keyframes only. Table I provides the
+number of keyframes and the number of loops between them
+for both datasets. A brief introduction to the two datasets used
+in our experiments is as follows:
+1) Oxford RobotCar: The Oxford RobotCar dataset is a
+public dataset for urban autonomous driving, and is widely
+recognized in the VPR tasks. The data contains over 100 rep-
+etitions of a consistent route with a time span of over one
+year in Oxford, UK, totaling approximately 1,000 km. The
+dataset includes a variety of environmental conditions, such
+as different seasons, day and night, and varying weather
+conditions, making it very suitable for robust VPR eval-
+uations. Based on the previous works in [42] and [43],
+we select five sequences from the Oxford RoboCar dataset:
+2014-12-09-13-21-02, 2014-12-10-18-10-50, 2015-02-03-08-
+45-10, 2015-02-10-11-58-05, and 2015-05-19-14-06-38. These
+sequences contain diverse environmental conditions that a
+vehicle would realistically encounter in daily urban traffic,
+including stochastic dynamic vehicles and pedestrians, and
+cloudy, night, snowy, and summer weather. We use keyframes
+from the first 2.5 km of the complete route for our experiments
+and generate ground truth loop closures using the rectified GPS
+data provided in the dataset. Specifically, if two frames belong
+to different sequences, and the distance between their locations
+is less than τ pos meters, we consider them as a pair of positive
+samples and form a loop closure. If the distance between two
+frames is more than τ neg meters, we consider them as a pair
+of negative samples. Note that τ pos < τ neg in order to obtain
+more distinguishable negative pairs.
+2) Virtual KITTI 2: The Virtual KITTI 2 dataset is a
+well-known synthetic dataset for autonomous driving sce-
+narios, featuring various environmental conditions, such as
+sunny, rainy, and foggy weather, and different camera view-
+points with varying left and right camera angles. This dataset
+is particularly suitable in our experiments to evaluate the
+VPR performance and robustness, especially under varying
+environmental conditions and viewpoints. In our experiments,
+we select a typical urban driving scene (sequence 1) from
+the dataset, which contains five different conditions: standard
+environment (clone), camera with 15◦turning left (15-l), cam-
+era with 15◦turning right (15-r), foggy, and rainy conditions.
+Table I shows the number of frames and loop closures for
+these sequences. We additionally create two challenging test
+subsets to evaluate the performance under different types of
+VPR challenges: the viewpoint variation test set, consisting
+of the clone, 15-l and 15-r sequences; and the environmental
+condition variation test set, consisting of the clone, foggy,
+and rainy sequences. Similar to the Oxford RobotCar dataset,
+we use keyframes for our experiments and generate ground
+truth loop closures using the positional data provided by the
+dataset.
+We perform both intra-data and cross-data tests to thor-
+oughly evaluate the model’s performance and its generalization
+across various scenarios. Specifically, for the intra-dataset
+tests, we use the first 1 km of the Oxford RobotCar dataset for
+training, and the segments between 1 and 1.5 km, and 1.5 and
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 9 =====
+SHANG et al.: ROBUST GLOBAL LOCALIZATION FOR URBAN AUTONOMOUS VEHICLES
+18561
+2.5 km for validation and testing, respectively. Furthermore,
+to assess the model’s robustness and generalization, we per-
+form challenging cross-dataset VPR tests on the trained model
+in the Virtual KITTI 2 dataset.
+B. Implementation Details
+We train and evaluate our model on the NVIDIA GeForce
+RTX-4090D GPU using PyTorch. The resolutions of all the
+input images are normalized to H = W = 224, and the
+token dimension D of the DINOv2 backbone (ViT-B/14) is
+equal to 768. We set Dg = 640 and Ds = 128 to extract the
+hybrid geometric structural features. The number of sampled
+keypoints is set as N = 256. The number of NetVLAD cluster
+centers is set as K = 4 to ensure the high aggregation of
+hybrid structural features. The dimension of the output global
+descriptor is given by G = 4096.
+We choose the sample threshold τ pos = 10 m and τ neg =
+25 m during the training process. For each anchor sample in
+a batch, we use m = 2 positive samples and n = 4 negative
+samples for metric training. The hyperparameters in the MS
+loss function are set as α = 1, β = 50, and λ = 0. We use
+the Adam optimizer with a batch size of 8 and a learning rate
+of 0.00005. All models are trained for 50 epochs. We use
+the Recall@N (R@N) metric to evaluate the overall VPR
+performance. A higher R@1, for example, indicates that the
+vehicle can detect a loop closure more reliably on the first
+attempt, allowing for more secure and efficient tracking error
+correction and global trajectory optimization. We consider the
+model to have converged and subsequently stop its training
+when there is no improvement in R@5 for more than ten
+consecutive epochs.
+C. Performance Evaluation
+We compare the performance of our proposed method
+with several state-of-the-art approaches, including: (1) direct
+images retrieval based on the DINOv2 CLS token [21],
+(2) NetVLAD [16] with VGG16 or DINOv2 as feature
+extractors, (3) EigenPlaces [18]which is a representative
+viewpoint-invariant VPR method, (4) MixVPR [19] with
+its specially designed Feature-Mixer for feature aggregation,
+and (5) CricaVPR [23]which employs the fine-turned DINOv2
+for feature extraction and cross-image attention mechanisms.
+Note that all the DINOv2 modules used in this paper have
+been fine-tuned according to [23] for better VPR performance.
+In addition, we compare our work with other 3D geomet-
+ric structure-based representative place recognition methods,
+including LCDNet [31], which is a pure 3D point cloud-based
+method, and AdaFusion [57], which is a 2D-3D fusion-based
+method. All models are trained until convergence on the
+same platform using the same training strategy. The only
+expection is the EigenPlaces method, which requires a special-
+ized large-scale dataset for training. We individually trained
+EigenPlaces on its own SF-XL [47] dataset and evaluated it
+on our test set.
+Table II presents the intra-data evaluation results. It can be
+observed that existing 3D aware place recognition methods,
+i.e. LCDNet and AdaFusion, do not perform well with our
+TABLE II
+THE INTRA-DATASET EVALUATION IN OXFORD ROBOTCAR
+SLAM-reconstructed point clouds, as they require additional
+LiDAR to obtain high-quality 3D point clouds. These methods
+cannot fully exploit the synergy between the visual features
+and reconstructed geometric cues. This is because their net-
+work design does not include any dual feature augmentation
+or fusion mechanism at the feature level, and they cannot be
+directly embedded into existing advanced 2D backbones. The
+traditional VPR methods such as NetVLAD (VGG16) also
+struggle in challenging scenarios with varying environmental
+conditions, exhibiting poor loop recall performance in practical
+real-world applications. In contrast, more advanced methods
+representing the current state-of-the-art VPR, such as Eigen-
+Places, MixVPR and CricaVPR, perform significantly better.
+As can be observed from Table II, our proposed GE-VPR
+outperforms all comparative approaches across all recall rate
+metrics while maintaining a relatively low descriptor dimen-
+sionality. Additionally, the proposed GE-VPR architecture
+does not use a two-stage strategy to re-rank the candidate
+frames, which ensures faster indexing and retrieval of the local
+database with the current descriptor.
+We further assess the robustness of different methods by
+performing challenging cross-dataset VPR tests on the Virtual
+KITTI 2 dataset. Table III shows the detailed results, where
+it can be observed that the performance of all these models
+degrades to a certain extent in these tests. Notably, EigenPlaces
+and CricaVPR with GeM feature aggregator, which perform
+second and third best in the intra-dataset comparisons, respec-
+tively, exhibit a significant performance degradation when
+tested across different datasets. This is apparent especially
+compared to the MixVPR with Feature Mixer for feature
+aggregation. However, our proposed GE-VPR framework sub-
+stantially improves the performance even when the GeM
+is used as the 2D feature aggregator, achieving significant
+gains over CricaVPR in both viewpoint and environmental
+condition variations scenarios. The GE-VPR framework with
+multi-scale GeM pooling achieves more than 7% improvement
+in R@1 over the CricaVPR under environmental variations,
+providing an overall R@1 gain of over 5% compared to
+both CricaVPR and EigenPlaces. When the 2D feature aggre-
+gator in GE-VPR is switched to Feature Mixer, the results
+also show considerable improvements compared to MixVPR.
+Both methods perform well under environmental condition
+variation, but GE-VPR improved the recall rate by over
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 10 =====
+18562
+IEEE TRANSACTIONS ON INTELLIGENT TRANSPORTATION SYSTEMS, VOL. 26, NO. 11, NOVEMBER 2025
+TABLE III
+THE CROSS-DATASET EVALUATION RESULTS INCLUDING PERSPECTIVE VARIATION CHALLENGE AND ENVIRONMENTAL VARIATION CHALLENGE
+Fig. 4.
+P-R curve of different methods under challenging environmental and perspective variations. The proposed GE-VPR achieves the best performance
+under both types of variations.
+Fig. 5.
+Qualitative results. These examples show severe VPR challenges due to variations in environmental conditions and viewpoints. The proposed GE-VPR
+can achieve precise image retrieval and loop closure detection (highlighted in bold green boxes), while other methods return incorrect results (highlighted in
+red boxes). The retrieval distance is also provided to further validate and demonstrate the positioning accuracy of different methods.
+6% in challenging viewpoint variation scenarios. Addition-
+ally, Fig. 4 shows the precision-recall (P-R) curves of the
+above methods for a clearer and more intuitive comparison.
+It can be observed in the figure that the proposed GE-VPR
+considerably improved the overall performance, especially
+for recall at 100% precision (Rp100), which is a critical
+metric in practical SLAM systems for ensuring accurate
+loop closure detection without false positives. These results
+indicate that thanks to the effective incorporation of the
+stable geometric features from 3D point clouds, our proposed
+GE-VPR framework can significantly improve the model’s
+VPR performance under varying environmental conditions and
+viewpoint changes.
+Fig. 5 shows the qualitative comparison results under chall-
+enging environmental conditions. We present various rep-
+resentative examples under diverse challenging scenarios to
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 11 =====
+SHANG et al.: ROBUST GLOBAL LOCALIZATION FOR URBAN AUTONOMOUS VEHICLES
+18563
+TABLE IV
+ABLATION STUDIES ON EFFECTIVE 3D INFORMATION FUSION STRATEGY
+facilitate a comprehensive comparison, including weather
+changes, illumination changes under day/night transitions,
+viewpoint/perspective changes, and severe occlusions. The
+top-ranked frames retrieved by all methods are presented in
+Fig. 5. The correctly retrieved frame and the wrong ones
+are highlighted with bold green boxes and red boxes, respec-
+tively. In addition, we further present the retrieved distance
+to the query frames to demonstrate the superiority of the
+proposed method. A smaller distance to the query frame
+implies a more accurate place indexing and retrieval. It can
+be observed that in the presence of viewpoint variations and
+challenging environmental conditions, such as rain and fog, the
+3D structural features enhance the stability and robustness of
+the proposed method. This improvement allows our proposed
+approach to overcome the limitations of traditional 2D vision-
+based methods and effectively handle the challenges posed
+by environmental changes and viewpoint variations, mitigating
+issues such as perceptual aliasing and bias. In our qualitative
+experiment, the proposed method achieves more accurate place
+recognition and frame retrieval. All retrieval distances obtained
+using the proposed method are less than 2m, demonstrating
+superior global vehicular positioning accuracy, whereas those
+obtained by all the other methods are basically tens of meters.
+D. Ablation Study
+In this section, we first conduct ablation experiments to ver-
+ify the complementary characteristics of 2D visual features and
+3D point cloud structural features, as well as the effectiveness
+of using hybrid 2D-3D features as descriptor modifiers. Subse-
+quently, we demonstrate the general performance enhancement
+of our hybrid GE modifier on traditional 2D VPR models by
+integrating the proposed hybrid 3D descriptor modifier into
+different 2D VPR backbones.
+1) Complementary Characteristics of 2D VPR Features and
+3D Structural Features: We select the DINOv2 + GeM 2D
+VPR framework combined with our 3D descriptor modifier as
+the baseline. We perform ablation experiments by individually
+removing the 2D and 3D modules. Additionally, to explore
+more effective 2D-3D fusion VPR strategies, we directly
+concatenate independent descriptors from both the 2D and 3D
+modules based on [60], and compare their performance with
+the proposed GE-VPR framework. The quantitative results of
+the four aforementioned strategies are shown in Table IV, and
+the P-R curves is presented in Fig. 6.
+It is noted that the VPR method that directly concatenates
+2D and 3D descriptors exhibits a performance drop at the very
+beginning of training. Both the training loss and validation
+score decrease continuously, causing the model to stop training
+Fig. 6.
+P-R curve of different VPR strategies. Our proposed hybrid GE-VPR
+strategy effectively enhances the performance and yields the best performance.
+at the first epoch. This behavior indicates that in advanced
+VPR frameworks, a simple concatenation of descriptors does
+not effectively improve the model performance. In contrast,
+the GE descriptor based on hybrid 2D-3D features proposed
+in this study achieves a significant performance improvement.
+Our proposed strategy achieves the best performance in both
+datasets. These results demonstrate the strong complementary
+nature between 2D visual features and 3D geometric structural
+features in the VPR tasks, which is worth considering in
+future VPR research to develop VPR architectures with better
+performance, robustness, and generalization.
+2) Performance Improvement of The Proposed GE Modi-
+fier: We verify the general adaptability of the proposed GE
+hybrid descriptor modifier by conducting comparative exper-
+iments using 2D VPR backbones based on different feature
+aggregators. These VPR backbones include NetVLAD [16],
+multi-scale GeM [46], and Feature Mixer [19]. We incorporate
+the hybrid 3D descriptor modifier into each of these 2D VPR
+models and compare the corresponding performance. For a fair
+comparison, all methods are reduced to 4096 dimensions using
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 12 =====
+18564
+IEEE TRANSACTIONS ON INTELLIGENT TRANSPORTATION SYSTEMS, VOL. 26, NO. 11, NOVEMBER 2025
+TABLE V
+THE PERFORMANCE IMPROVEMENT OF THE PROPOSED MODIFIER
+the PCA, and all the final results are obtained using the MS
+loss for training. Table V shows the performance before and
+after incorporation of the 3D descriptor modifier. It is clear
+that the inclusion of the GE modifier to any VPR backbone
+chosen in this study significantly improves the performance of
+the original 2D VPR models. This performance improvement
+further validates the universal applicability and general perfor-
+mance enhancement capability of the 3D refinement descriptor
+for traditional 2D VPR frameworks.
+3) Adaptability of the 3D Feature Extraction Module:
+As mentioned in Section III-B, the proposed hybrid feature
+extraction network in our framework is comprised of two
+key components: a 3D structural feature extraction module
+and a 2D-3D hybrid feature augmentation module. While
+the 2D-3D hybrid feature augmentation module is specifi-
+cally designed for our framework, the 3D feature extraction
+module is actually replaceable. In this section, we explore
+the adaptability of our framework by substituting the orig-
+inal 3D feature extraction module with other established
+3D feature extraction networks, including both voxel-based
+and point-based methods, to demonstrate the flexibility and
+potential for customization within our GE-VPR framework.
+We integrate alternative representative 3D feature extraction
+methods, including MinkowskiNet [70] (voxel-based) and
+PointNet++ [54] (point-based), into our framework with
+proper modifications to the feature extraction and aggregation
+stage. The comparison demonstrates the modularity and adapt-
+ability of our GE-VPR architecture. The specific adaptation is
+described as follows. Similar to the sparse voxel convolution
+module [52], [71] in our original version, the MinkowskiNet
+employed in this experiment is also a voxel-based network but
+deployed with a simpler layer structure. Specifically, we use 6
+Minkowski convolution layers (namely the input, conv1-4 and
+output layer) to form a similar structural feature pyramid, and
+aggregates these features with the VSA module as described
+in Section III-B. For the PointNet++ adaptation, the original
+point cloud is first downsampled to 4096 points and aggregated
+into a feature tensor of 128 keypoints through 4 PointNet Set
+Abstraction layers. Each keypoint contains 512-dimensional
+structural feature, which is then augmented with 2D semantics
+to form highly aggregated hybrid feature modifier as described
+in Section III-B. The final fine-tuned global descriptor is
+generated as described in Section III-C.
+We used the same training and testing metrics from this
+paper, with results presented in Table VI. These results indicate
+that while replacing the original module with MinkowskiNet
+or PointNet++ slightly reduces performance compared to the
+TABLE VI
+THE ADAPTABILITY OF THE 3D FEATURE EXTRACTION MODULE
+original GE-VPR, it still outperforms the 2D baseline. This
+confirms that the 3D feature extraction module is replace-
+able and adaptable within our framework. It is possible
+to appropriately adjust and incorporate different 3D feature
+extraction modules based on specific requirements, and their
+effectiveness depends on a reasonable design and the feature
+representation capability of the selected 3D network.
+E. Robustness Against Point Cloud Degradation
+The proposed method relies on 3D point clouds recon-
+structed by SLAM to extract geometric structural features,
+which implies that the quality of point clouds can affect
+the performance improvement. However, as our approach
+includes dual reliance on 2D-3D features, it actually exhibits
+high robustness against point cloud corruption in perceptually
+degraded environments. The method can achieve performance
+gains above the 2D baseline VPR performance even if the
+point cloud density is compromised. To demonstrate the
+robustness of the GE-VPR framework against point cloud
+degradation, we conducted experiments to simulate varying
+degrees of point cloud degradation. The experimental proce-
+dure is described below.
+We simulate SLAM degradation in the more challeng-
+ing Virtual KITTI 2 dataset by randomly removing 20%,
+40%, 60%, and 80% of the points from the original point
+clouds generated by DROID-SLAM. The point removal pro-
+cess aims to simulate realistic SLAM corruption, e.g., feature
+tracking failures in low-texture regions, while preserving the
+basic spatial distribution of the remaining points. We com-
+pare GE-VPR’s performance under these degraded conditions
+against the 2D baseline (DINOv2 + multiscale GeM) and
+the original GE-VPR with full point clouds. Fig. 7 shows the
+results. It can be observed that as the point clouds degrade,
+the VPR recall gradually declines, with R@1 reducing from
+52.72% to 50.46%. However, it consistently remains above
+the 2D baseline performance, which indicates that the highly
+aggregated hybrid structural features in the GE-VPR exhibit
+strong robustness against SLAM corruption under perceptual
+degradation scenarios.
+F. Vehicular Localization Accuracy in Long-Term Trajectory
+While recall metrics demonstrate the possibility of cor-
+rect localization, a direct evaluation of trajectory accuracy is
+required to quantify the tangible benefit for vehicular local-
+ization and practical transportation operations. In this section,
+we conducted a new quantitative experiment to demonstrate
+GE-VPR’s superior global localization accuracy and effective-
+ness in mitigating long-term trajectory drift.
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 13 =====
+SHANG et al.: ROBUST GLOBAL LOCALIZATION FOR URBAN AUTONOMOUS VEHICLES
+18565
+Fig. 7. Robustness test results under point cloud degradation. The point cloud
+degradation slightly affects performance gains but does not compromise the
+2D baseline.
+Fig. 8.
+Comparison of long-term trajectory tracking results. The visual
+odometry is initially very accurate, but tracking errors accumulate, resulting
+in disastrous state estimation in long-term operation. Global place recog-
+nition methods eliminate this drift, and the trajectory closely matches the
+ground truth.
+We use the test sequence from the Oxford RobotCar dataset,
+which consists of five 1 km trajectories. We compare the
+estimated trajectory of the local tracking odometry system
+running alone (DROID-SLAM) to various global localization
+methods, including GE-VPR and other leading VPR methods.
+The Absolute Trajectory Error (ATE) is used as the primary
+metric to measure the deviation from the ground truth path.
+It is worth noting that in global localization, false positive
+outliers can be tens of meters away from neighboring frames
+and can be easily detected and removed using a simple
+outlier filter.
+As shown in the trajectory plot in Fig. 8, the odometry-only
+system (red trajectory) is very accurate at first, demonstrating
+superior short-term tracking capability. However, these local
+tracking methods are prone to significant error accumulation.
+Additionally, challenging factors in complex urban scenarios,
+such as bad weather, illumination, and dynamic interference
+from other moving vehicles and stochastic pedestrians, can
+lead to tracking failure in real-world urban traffic applications,
+resulting in disastrous state estimation and trajectory drift over
+long-term operation. In contrast, by providing consistent and
+accurate global loop closure constraints, our GE-VPR method
+(green trajectory) successfully eliminates this drift, ensuring
+that the vehicle’s estimated trajectory remains closely aligned
+with the ground truth. This indicates that place recognition
+techniques are especially important for vehicular global posi-
+tioning and the elimination of accumulated trajectory errors.
+In practical transportation systems, it is necessary to employ
+TABLE VII
+ATE(M) OF DIFFERENT LOCALIZATION METHODS
+odometry for local tracking and global methods for real-
+time re-localization in the long-term operation to combine
+the benefits of both modules for more accurate and reliable
+vehicular localization.
+The quantitative results in Table VII further demonstrate
+that the proposed method outperforms existing local or global
+localization methods. We present the results of both GE-VPR
+alone and GE-VPR with an outlier filter to demonstrate the
+overall performance. It should be noted that the odometry-only
+local tracking approach, while very accurate at the first
+100 meters, accumulates an average ATE of 367.5m over
+the long term. While other global place recognition methods
+significantly reduce this error, our GE-VPR provides the best
+localization results with a final ATE of only 6.5m. This signif-
+icant improvement in long-term global localization accuracy is
+critical for the safety and operational reliability of autonomous
+vehicles in urban scenarios.
+V. CONCLUSION
+This paper introduced GE-VPR, a novel VPR architec-
+ture enhanced by 3D geometric structural features for robust
+loop closure detection and long-term global localization for
+autonomous vehicles in complex urban transportation systems.
+The proposed method exploited the 3D features to improve the
+performance of traditional 2D VPR frameworks. The combi-
+nation of 2D images’ rich color, appearance, and semantic
+characteristics with the stable and robust geometric features
+of 3D point clouds enabled GE-VPR to effectively overcome
+the performance limitations of conventional 2D VPR mod-
+els in challenging traffic scenarios involving environmental
+conditions and vehicle viewpoint variations. By effectively
+integrating 2D-3D features for vehicular place recognition
+and loop closure detection, GE-VPR achieved more accurate
+and reliable vehicular localization across various challenging
+practical urban traffic scenarios. This study also experimen-
+tally validated the potential complementary characteristics
+between the 2D VPR features and 3D geometric structural
+features, proposing a general hybrid 2D-3D VPR architecture.
+Ablation experiments further demonstrated the ability of this
+architecture to universally enhance the performance of many
+traditional 2D VPR methods. We hope this work could help
+further promote the awareness and utility of 3D information
+in future VPR research and autonomous vehicle perception.
+Meanwhile, this study still has a few limitations that
+require attention for further improvement and potential
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 14 =====
+18566
+IEEE TRANSACTIONS ON INTELLIGENT TRANSPORTATION SYSTEMS, VOL. 26, NO. 11, NOVEMBER 2025
+future research. First, it is highly promising to develop more
+advanced 3D perception networks, such as the foundation
+models that effectively integrate 2D and 3D perceptual fea-
+tures. Second, by effectively leveraging the stable geometric
+features of 3D point clouds, there is significant potential for
+achieving more difficult bi-directional route matching and
+reverse loop closure under 180◦perspective changes, which is
+critical for practical autonomous navigation. Furthermore, inte-
+grating the GE-VPR framework into advanced dense semantic
+VO systems [62] to create a complete SLAM system with
+robust loop closure capability is a promising research direction
+toward enhancing the autonomy and safety of next-generation
+intelligent vehicles.
+REFERENCES
+[1] C. Cadena et al., “Past, present, and future of simultaneous localization
+and mapping: Toward the robust-perception age,” IEEE Trans. Robot.,
+vol. 32, no. 6, pp. 1309–1332, Dec. 2016.
+[2] J.
+Van
+Brummelen,
+M.
+O’Brien,
+D.
+Gruyer,
+and
+H.
+Najjaran,
+“Autonomous vehicle perception: The technology of today and tomor-
+row,” Transp. Res. C, Emerg. Technol., vol. 89, pp. 384–406, Apr. 2018.
+[3] K. A. Tsintotas, L. Bampis, and A. Gasteratos, “The revisiting problem
+in simultaneous localization and mapping: A survey on visual loop
+closure detection,” IEEE Trans. Intell. Transp. Syst., vol. 23, no. 11,
+pp. 19929–19953, Nov. 2022.
+[4] H. Yin, Y. Wang, X. Ding, L. Tang, S. Huang, and R. Xiong,
+“3D LiDAR-based global localization using Siamese neural network,”
+IEEE Trans. Intell. Transp. Syst., vol. 21, no. 4, pp. 1380–1392,
+Apr. 2020.
+[5] W. Y. Ochieng and K. Sauer, “Urban road transport navigation: Per-
+formance of the global positioning system after selective availability,”
+Transp. Res. C, Emerg. Technol., vol. 10, no. 3, pp. 171–187, Jun. 2002.
+[6] J. Marais, C. Meurie, D. Attia, Y. Ruichek, and A. Flancquart,
+“Toward accurate localization in guided transport: Combining GNSS
+data and imaging information,” Transp. Res. C, Emerg. Technol., vol. 43,
+pp. 188–197, Jun. 2014.
+[7] M. Dawood et al., “Virtual 3D city model as a priori information
+source for vehicle localization system,” Transp. Res. C, Emerg. Technol.,
+vol. 63, pp. 1–22, Feb. 2016.
+[8] S. Lowry et al., “Visual place recognition: A survey,” IEEE Trans.
+Robot., vol. 32, no. 1, pp. 1–19, Feb. 2016.
+[9] R. Mur-Artal, J. M. M. Montiel, and J. D. Tardós, “ORB-SLAM:
+A versatile and accurate monocular SLAM system,” IEEE Trans. Robot.,
+vol. 31, no. 5, pp. 1147–1163, Oct. 2015.
+[10] R. Mur-Artal and J. D. Tardós, “ORB-SLAM2: An open-source SLAM
+system for monocular, stereo, and RGB-D cameras,” IEEE Trans. Robot.,
+vol. 33, no. 5, pp. 1255–1262, Oct. 2017.
+[11] C. Campos, R. Elvira, J. J. G. Rodríguez, J. M. M. Montiel, and
+J. D. Tardós, “ORB-SLAM3: An accurate open-source library for visual,
+visual–inertial, and multimap SLAM,” IEEE Trans. Robot., vol. 37,
+no. 6, pp. 1874–1890, Dec. 2021.
+[12] M. Zaffar, S. Ehsan, M. Milford, and K. D. McDonald-Maier, “Mem-
+orable maps: A framework for re-defining places in visual place
+recognition,” IEEE Trans. Intell. Transp. Syst., vol. 22, no. 12,
+pp. 7355–7369, Dec. 2021.
+[13] P. Yin et al., “General place recognition survey: Towards real-world
+autonomy,” 2024, arXiv:2405.04812.
+[14] H. Jégou, M. Douze, C. Schmid, and P. Pérez, “Aggregating local
+descriptors into a compact image representation,” in Proc. IEEE Comput.
+Soc. Conf. Comput. Vis. Pattern Recognit., Jun. 2010, pp. 3304–3311.
+[15] D. Galvez-López and J. D. Tardos, “Bags of binary words for fast place
+recognition in image sequences,” IEEE Trans. Robot., vol. 28, no. 5,
+pp. 1188–1197, Oct. 2012.
+[16] R. Arandjelovic, P. Gronat, A. Torii, T. Pajdla, and J. Sivic, “NetVLAD:
+CNN architecture for weakly supervised place recognition,” in Proc.
+IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR), Jun. 2016,
+pp. 5297–5307.
+[17] X. Zhang, L. Wang, and Y. Su, “Visual place recognition: A survey
+from deep learning perspective,” Pattern Recognit., vol. 113, Nov. 2020,
+Art. no. 107760.
+[18] G. Berton, G. Trivigno, B. Caputo, and C. Masone, “EigenPlaces:
+Training viewpoint robust models for visual place recognition,” in Proc.
+IEEE/CVF Int. Conf. Comput. Vis., Jun. 2023, pp. 11080–11090.
+[19] A. Ali-Bey, B. Chaib-Draa, and P. Giguére, “MixVPR: Feature mixing
+for visual place recognition,” in Proc. IEEE/CVF Winter Conf. Appl.
+Comput. Vis. (WACV), Jan. 2023, pp. 2997–3006.
+[20] A. Radford et al., “Learning transferable visual models from natural
+language supervision,” in Proc. Int. Conf. Mach. Learn., vol. 139, 2021,
+pp. 8748–8763.
+[21] M. Oquab et al., “DINOv2: Learning robust visual features without
+supervision,” 2023, arXiv:2304.07193.
+[22] N. Keetha et al., “AnyLoc: Towards universal visual place recognition,”
+IEEE Robot. Autom. Lett., vol. 9, no. 2, pp. 1286–1293, Feb. 2024.
+[23] F. Lu, X. Lan, L. Zhang, D. Jiang, Y. Wang, and C. Yuan, “CricaVPR:
+Cross-image correlation-aware representation learning for visual place
+recognition,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit.
+(CVPR), Jun. 2024, pp. 16772–16782.
+[24] F. Lu, L. Zhang, X. Lan, S. Dong, Y. Wang, and C. Yuan, “Towards
+seamless adaptation of pre-trained models for visual place recognition,”
+in Proc. Int. Conf. Learn. Represent. (ICLR), 2024, pp. 1–22.
+[25] S. Izquierdo and J. Civera, “Optimal transport aggregation for visual
+place recognition,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern
+Recognit. (CVPR), Jun. 2024, pp. 17658–17668.
+[26] S. Garg, T. Fischer, and M. Milford, “Where is your place, visual place
+recognition?” in Proc. 30th Int. Joint Conf. Artif. Intell., Aug. 2021,
+pp. 4416–4425.
+[27] Y. Zhuang, Z. Pu, J. Hu, and Y. Wang, “Illumination and temperature-
+aware multispectral networks for edge-computing-enabled pedestrian
+detection,” IEEE Trans. Netw. Sci. Eng., vol. 9, no. 3, pp. 1282–1295,
+May 2022.
+[28] Y. Yue, A. Das, F. Engelmann, S. Tang, and J. E. Lenssen, “Improving
+2D feature representations by 3D-aware fine-tuning,” in Proc. Eur. Conf.
+Comput. Vis. (ECCV), Oct. 2024, pp. 57–74.
+[29] M. A. Uy and G. H. Lee, “PointNetVLAD: Deep point cloud based
+retrieval for large-scale place recognition,” in Proc. IEEE/CVF Conf.
+Comput. Vis. Pattern Recognit., Jun. 2018, pp. 4470–4479.
+[30] G. Kim, S. Choi, and A. Kim, “Scan Context++: Structural place recog-
+nition robust to rotation and lateral variations in urban environments,”
+IEEE Trans. Robot., vol. 38, no. 3, pp. 1856–1874, Jun. 2022.
+[31] D. Cattaneo, M. Vaghi, and A. Valada, “LCDNet: Deep loop closure
+detection and point cloud registration for LiDAR SLAM,” IEEE Trans.
+Robot., vol. 38, no. 4, pp. 2074–2093, Aug. 2022.
+[32] H. Yin et al., “A survey on global LiDAR localization: Challenges,
+advances and open problems,” Int. J. Comput. Vis., vol. 132, no. 8,
+pp. 3139–3171, Aug. 2024.
+[33] J. Hou, S. Xie, B. Graham, A. Dai, and M. Nießner, “Pri3D: Can 3D
+priors help 2D representation learning?” in Proc. IEEE/CVF Int. Conf.
+Comput. Vis. (ICCV), Oct. 2021, pp. 5673–5682.
+[34] J. Hou, X. Dai, Z. He, A. Dai, and M. Nießner, “Mask3D: Pre-
+training 2D vision transformers by learning masked 3D priors,” in
+Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR), Jun. 2023,
+pp. 13510–13519.
+[35] D. G. Lowe, “Distinctive image features from scale-invariant keypoints,”
+Int. J. Comput. Vis., vol. 60, no. 2, pp. 91–110, Nov. 2004.
+[36] E. Rublee, V. Rabaud, K. Konolige, and G. Bradski, “ORB: An effi-
+cient alternative to SIFT or SURF,” in Proc. Int. Conf. Comput. Vis.,
+Nov. 2011, pp. 2564–2571.
+[37] M. Cummins and P. Newman, “FAB-MAP: Probabilistic localization and
+mapping in the space of appearance,” Int. J. Robot. Res., vol. 27, no. 6,
+pp. 647–665, Jun. 2008.
+[38] J. Engel, T. Schöps, and D. Cremers, “LSD-SLAM: Large-scale direct
+monocular SLAM,” in Proc. Eur. Conf. Comput. Vis., Sep. 2014,
+pp. 834–849.
+[39] A. Krizhevsky, I. Sutskever, and G. E. Hinton, “ImageNet classification
+with deep convolutional neural networks,” in Proc. Adv. Neural Inf.
+Process. Syst. (NIPS), 2012, pp. 1097–1105.
+[40] K. Simonyan and A. Zisserman, “Very deep convolutional networks for
+large-scale image recognition,” in Proc. Int. Conf. Learn. Represent.
+(ICLR), 2015, pp. 1–14.
+[41] K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for
+image recognition,” in Proc. IEEE Conf. Comput. Vis. Pattern Recognit.
+(CVPR), Jun. 2016, pp. 770–778.
+[42] S. Garg, N. Suenderhauf, and M. Milford, “LoST? Appearance-invariant
+place recognition for opposite viewpoints using visual semantics,” in
+Proc. Robot., Sci. Syst., Jun. 2018, pp. 1–10.
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 15 =====
+SHANG et al.: ROBUST GLOBAL LOCALIZATION FOR URBAN AUTONOMOUS VEHICLES
+18567
+[43] S. Garg, N. Suenderhauf, and M. Milford, “Semantic–geometric visual
+place recognition: A new perspective for reconciling opposing views,”
+Int. J. Robot. Res., vol. 41, no. 6, pp. 573–598, May 2022.
+[44] S. Hausler, S. Garg, M. Xu, M. Milford, and T. Fischer, “Patch-
+NetVLAD: Multi-scale fusion of locally-global descriptors for place
+recognition,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. Pattern Recog-
+nit., Jun. 2021, pp. 14141–14152.
+[45] Y. Ming, X. Yang, G. Zhang, and A. Calway, “CGiS-net: Aggregat-
+ing colour, geometry and implicit semantic features for indoor place
+recognition,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS),
+Oct. 2022, pp. 6991–6997.
+[46] F. Radenovic, G. Tolias, and O. Chum, “Fine-tuning CNN image
+retrieval with no human annotation,” IEEE Trans. Pattern Anal. Mach.
+Intell., vol. 41, no. 7, pp. 1655–1668, Jul. 2019.
+[47] G. Berton, C. Masone, and B. Caputo, “Rethinking visual geo-
+localization for large-scale applications,” in Proc. IEEE/CVF Conf.
+Comput. Vis. Pattern Recognit., Jun. 2022, pp. 4878–4888.
+[48] P. Yin, L. Xu, Z. Feng, A. Egorov, and B. Li, “PSE-match: A viewpoint-
+free place recognition method with parallel semantic embedding,” IEEE
+Trans. Intell. Transp. Syst., vol. 23, no. 8, pp. 11249–11260, Aug. 2022.
+[49] Y. Cui, X. Chen, Y. Zhang, J. Dong, Q. Wu, and F. Zhu, “BoW3D: Bag
+of words for real-time loop closing in 3D LiDAR SLAM,” IEEE Robot.
+Autom. Lett., vol. 8, no. 5, pp. 2828–2835, May 2023.
+[50] G. Kim and A. Kim, “Scan context: Egocentric spatial descriptor for
+place recognition within 3D point cloud map,” in Proc. IEEE/RSJ
+Int. Conf. Intell. Robots Syst. (IROS), Madrid, Spain, Oct. 2018,
+pp. 4802–4809.
+[51] Y. Cui, Y. Zhang, J. Dong, H. Sun, X. Chen, and F. Zhu, “LinK3D:
+Linear keypoints representation for 3D LiDAR point cloud,” IEEE
+Robot. Autom. Lett., vol. 9, no. 3, pp. 2128–2135, Mar. 2024.
+[52] S. Shi et al., “PV-RCNN: Point-voxel feature set abstraction for 3D
+object detection,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recog-
+nit. (CVPR), Jun. 2020, pp. 10526–10535.
+[53] R. Q. Charles, H. Su, M. Kaichun, and L. J. Guibas, “PointNet:
+Deep learning on point sets for 3D classification and segmentation,”
+in Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR), Jul. 2017,
+pp. 77–85.
+[54] C. R. Qi, L. Yi, H. Su, and L. J. Guibas, “PointNet++: Deep hierarchical
+feature learning on point sets in a metric space,” in Proc. Annu. Conf.
+Neural Inf. Process. Syst. (NeurIPS), 2017, pp. 5099–5108.
+[55] S. Ratz, M. Dymczyk, R. Siegwart, and R. Dubé, “OneShot global
+localization: Instant LiDAR-visual pose estimation,” in Proc. IEEE Int.
+Conf. Robot. Autom. (ICRA), May 2020, pp. 5415–5421.
+[56] J. Komorowski, M. Wysoczanska, and T. Trzcinski, “MinkLoc++:
+LiDAR and monocular image fusion for place recognition,” in Proc.
+Int. Joint Conf. Neural Netw. (IJCNN), Jul. 2021, pp. 1–8.
+[57] H. Lai, P. Yin, and S. Scherer, “AdaFusion: Visual-LiDAR fusion with
+adaptive weights for place recognition,” IEEE Robot. Autom. Lett., vol. 7,
+no. 4, pp. 12038–12045, Oct. 2022.
+[58] Y. Pan, J. Xie, J. Wu, and B. Zhou, “Camera-LiDAR fusion with
+latent correlation for cross-scene place recognition,” IEEE Trans. Ind.
+Electron., vol. 72, no. 3, pp. 2801–2809, Mar. 2025.
+[59] S. Wang, Q. Kang, R. She, K. Zhao, Y. Song, and W. P. Tay, “PRFusion:
+Toward effective and robust multi-modal place recognition with image
+and point cloud fusion,” IEEE Trans. Intell. Transp. Syst., vol. 25, no. 12,
+pp. 20523–20534, Dec. 2024.
+[60] A. Oertel, T. Cieslewski, and D. Scaramuzza, “Augmenting visual place
+recognition with structural cues,” IEEE Robot. Autom. Lett., vol. 5, no. 4,
+pp. 5534–5541, Oct. 2020.
+[61] Z. Teed and J. Deng, “DROID-SLAM: Deep visual SLAM for monoc-
+ular, stereo, and RGB-D cameras,” in Proc. Adv. Neural Inf. Process.
+Syst. (NIPS), 2021, pp. 16558–16569.
+[62] W. Ye et al., “PVO: Panoptic visual odometry,” in Proc. IEEE/CVF Conf.
+Comput. Vis. Pattern Recognit. (CVPR), Jun. 2023, pp. 9579–9589.
+[63] A. Dosovitskiy et al., “An image is worth 16×16 words: Transformers
+for image recognition at scale,” in Proc. Int. Conf. Learn. Represent.
+(ICLR), Jan. 2020, pp. 1–22.
+[64] X. Wang, X. Han, W. Huang, D. Dong, and M. R. Scott, “Multi-
+similarity loss with general pair weighting for deep metric learning,”
+in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR),
+Jun. 2019, pp. 5017–5025.
+[65] A. Torii, J. Sivic, T. Pajdla, and M. Okutomi, “Visual place recognition
+with repetitive structures,” in Proc. IEEE Conf. Comput. Vis. Pattern
+Recognit., Jun. 2013, pp. 883–890.
+[66] A. Torii, R. Arandjelovic, J. Sivic, M. Okutomi, and T. Pajdla, “24/7
+place recognition by view synthesis,” in Proc. IEEE Conf. Comput. Vis.
+Pattern Recognit. (CVPR), Jun. 2015, pp. 1808–1817.
+[67] W. Maddern, G. Pascoe, C. Linegar, and P. Newman, “1 year, 1000
+km: The Oxford RobotCar dataset,” Int. J. Robot. Res., vol. 36, no. 1,
+pp. 3–15, Jan. 2017.
+[68] A. Gaidon, Q. Wang, Y. Cabon, and E. Vig, “Virtual worlds as proxy
+for multi-object tracking analysis,” in Proc. IEEE Conf. Comput. Vis.
+Pattern Recognit., May 2016, pp. 4340–4349.
+[69] Y. Cabon, N. Murray, and M. Humenberger, “Virtual KITTI 2,” 2020,
+arXiv:2001.10773.
+[70] C. Choy, J. Gwak, and S. Savarese, “4D spatio-temporal ConvNets:
+Minkowski convolutional neural networks,” in Proc. IEEE/CVF Conf.
+Comput. Vis. Pattern Recognit. (CVPR), Jun. 2019, pp. 3075–3084.
+[71] B. Graham, M. Engelcke, and L. van der Maaten, “3D semantic
+segmentation with submanifold sparse convolutional networks,” in
+Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit., Jun. 2018,
+pp. 9224–9232.
+Junpeng Shang received the B.Eng. degree in
+control science and engineering from Zhejiang Uni-
+versity, Hangzhou, China, in 2022, where he is
+currently pursuing the Ph.D. degree with the Institute
+of Marine Sensing and Networking. His research
+interests include deep learning and intelligent robotic
+perception.
+Yue Liu received the B.Eng. degree in ocean engi-
+neering and technology from Zhejiang University,
+Hangzhou, China, in 2023. She is currently pursu-
+ing the M.S. degree in electronic information with
+the Institute of Marine Sensing and Networking,
+Zhejiang University, Zhoushan, China. Her research
+interests include computer vision and route planning
+for autonomous underwater vehicles.
+Yun Xu received the B.Eng. degree in computer
+science and technology from Yanshan University,
+Qinhuangdao, in 2022. She is currently pursuing
+the Ph.D. degree in electronic information with
+Zhejiang University, Zhoushan, China. Her cur-
+rent research interests include multimodal models,
+computer vision, and the intelligent control of
+autonomous underwater vehicles.
+Jun
+Xiao
+received the Ph.D. degree in com-
+puter science and technology from the College of
+Computer Science, Zhejiang University, Hangzhou,
+China, in 2007. He is currently a Professor with the
+College of Computer Science, Zhejiang University.
+His current research interests include computer ani-
+mation, multimedia retrieval, and machine learning.
+Dongfang Ma (Member, IEEE) received the M.S.
+and Ph.D. degrees in traffic information engineering
+and control from Jilin University, Changchun, China,
+in 2009 and 2012, respectively. From 2012 to 2014,
+he was a Post-Doctoral Researcher with the Depart-
+ment of Civil Engineering and Architecture, Zhe-
+jiang University. Since 2015, he has been with
+the Institute of Marine Sensing and Networking,
+Zhejiang University. Since 2019, he has been a
+part-time Research Fellow with the Peng Cheng
+Laboratory. His current research interests include
+intelligent transportation systems, traffic planning and management, and big
+data mining.
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 14,2026 at 08:55:01 UTC from IEEE Xplore.  Restrictions apply. 

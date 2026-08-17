@@ -1,0 +1,1485 @@
+{
+  "results": [
+    {
+      "sample_id": "B_L1_0001",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_module",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.966,
+      "context_precision": 0.5,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.966,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.966（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.500（中）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 155.024
+    },
+    {
+      "sample_id": "B_L1_0002",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_module",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9,
+      "context_precision": 0.583,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.9,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.900（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.583,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.583（中）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 142.724
+    },
+    {
+      "sample_id": "B_L1_0003",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_module",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.497,
+      "context_precision": 1.0,
+      "context_recall": 0.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.497,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.497（低）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：1.000（高）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.000（低）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 126.23
+    },
+    {
+      "sample_id": "B_L1_0004",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_formula",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.91,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.91,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.910（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：1.000（高）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 147.207
+    },
+    {
+      "sample_id": "B_L1_0005",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_figure_table",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.843,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.843,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.843（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：1.000（高）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 140.938
+    },
+    {
+      "sample_id": "B_L1_0006",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_figure_table",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.981,
+      "context_precision": 0.95,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.981,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.981（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.95,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.950（高）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 135.368
+    },
+    {
+      "sample_id": "B_L1_0007",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_parameter",
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.596,
+      "context_precision": 0.5,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 0.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：0.000（低）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.596,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.596（中）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.500（中）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 134.463
+    },
+    {
+      "sample_id": "B_L1_0008",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_formula",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.847,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.847,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.847（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：1.000（高）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 175.277
+    },
+    {
+      "sample_id": "B_L2_0001",
+      "paper_id": "B",
+      "level": "L2",
+      "question_type": "advantages_disadvantages",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.921,
+      "context_precision": null,
+      "context_recall": 0.5,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.921,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.921（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-0e1ccff7-89c5-9d62-ad0b-9a07ab86d19b\\', \\'request_id\\': \\'0e1ccff7-89c5-9d62-ad0b-9a07ab86d19b\\'}')"
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.500（中）",
+          "error": null
+        }
+      },
+      "errors": [
+        "context_precision: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-0e1ccff7-89c5-9d62-ad0b-9a07ab86d19b\\', \\'request_id\\': \\'0e1ccff7-89c5-9d62-ad0b-9a07ab86d19b\\'}')"
+      ],
+      "elapsed_seconds": 100.841
+    },
+    {
+      "sample_id": "B_L2_0002",
+      "paper_id": "B",
+      "level": "L2",
+      "question_type": "method_result_integration",
+      "faithfulness": null,
+      "answer_relevancy": 0.657,
+      "context_precision": null,
+      "context_recall": 0.286,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-8507ff23-07a4-9c1b-85a4-85e65ae64ac1\\', \\'request_id\\': \\'8507ff23-07a4-9c1b-85a4-85e65ae64ac1\\'}')"
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.657,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.657（中）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-0b93d595-e082-94ce-91a0-197cb142c3ad\\', \\'request_id\\': \\'0b93d595-e082-94ce-91a0-197cb142c3ad\\'}')"
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.286,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.286（低）",
+          "error": null
+        }
+      },
+      "errors": [
+        "faithfulness: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-8507ff23-07a4-9c1b-85a4-85e65ae64ac1\\', \\'request_id\\': \\'8507ff23-07a4-9c1b-85a4-85e65ae64ac1\\'}')",
+        "context_precision: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-0b93d595-e082-94ce-91a0-197cb142c3ad\\', \\'request_id\\': \\'0b93d595-e082-94ce-91a0-197cb142c3ad\\'}')"
+      ],
+      "elapsed_seconds": 118.342
+    },
+    {
+      "sample_id": "B_L2_0003",
+      "paper_id": "B",
+      "level": "L2",
+      "question_type": "multi_section_aggregation",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.715,
+      "context_precision": null,
+      "context_recall": 0.5,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.715,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.715（中）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-6b39d1de-a5f4-97bc-b65a-f335eedcff46\\', \\'request_id\\': \\'6b39d1de-a5f4-97bc-b65a-f335eedcff46\\'}')"
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.500（中）",
+          "error": null
+        }
+      },
+      "errors": [
+        "context_precision: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-6b39d1de-a5f4-97bc-b65a-f335eedcff46\\', \\'request_id\\': \\'6b39d1de-a5f4-97bc-b65a-f335eedcff46\\'}')"
+      ],
+      "elapsed_seconds": 76.891
+    },
+    {
+      "sample_id": "B_L2_0004",
+      "paper_id": "B",
+      "level": "L2",
+      "question_type": "multi_section_aggregation",
+      "faithfulness": null,
+      "answer_relevancy": 0.887,
+      "context_precision": null,
+      "context_recall": 0.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-8b3e8776-ee2d-9234-8263-2fc499154b2f\\', \\'request_id\\': \\'8b3e8776-ee2d-9234-8263-2fc499154b2f\\'}')"
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.887,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.887（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-695d402a-fc1d-9d00-a81d-d74e0f8dd2df\\', \\'request_id\\': \\'695d402a-fc1d-9d00-a81d-d74e0f8dd2df\\'}')"
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.000（低）",
+          "error": null
+        }
+      },
+      "errors": [
+        "faithfulness: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-8b3e8776-ee2d-9234-8263-2fc499154b2f\\', \\'request_id\\': \\'8b3e8776-ee2d-9234-8263-2fc499154b2f\\'}')",
+        "context_precision: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-695d402a-fc1d-9d00-a81d-d74e0f8dd2df\\', \\'request_id\\': \\'695d402a-fc1d-9d00-a81d-d74e0f8dd2df\\'}')"
+      ],
+      "elapsed_seconds": 74.503
+    },
+    {
+      "sample_id": "B_L2_0005",
+      "paper_id": "B",
+      "level": "L2",
+      "question_type": "advantages_disadvantages",
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": 0.75,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-f86ced8b-3814-9b6d-9e9d-5225e098ae94\\', \\'request_id\\': \\'f86ced8b-3814-9b6d-9e9d-5225e098ae94\\'}')"
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-89f0c671-da6f-9f0e-af42-18daf67f7664\\', \\'request_id\\': \\'89f0c671-da6f-9f0e-af42-18daf67f7664\\'}')"
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-4c2fe0a5-49fc-9d37-a575-06097ae8f687\\', \\'request_id\\': \\'4c2fe0a5-49fc-9d37-a575-06097ae8f687\\'}')"
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.75,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.750（中）",
+          "error": null
+        }
+      },
+      "errors": [
+        "faithfulness: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-f86ced8b-3814-9b6d-9e9d-5225e098ae94\\', \\'request_id\\': \\'f86ced8b-3814-9b6d-9e9d-5225e098ae94\\'}')",
+        "answer_relevancy: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-89f0c671-da6f-9f0e-af42-18daf67f7664\\', \\'request_id\\': \\'89f0c671-da6f-9f0e-af42-18daf67f7664\\'}')",
+        "context_precision: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-4c2fe0a5-49fc-9d37-a575-06097ae8f687\\', \\'request_id\\': \\'4c2fe0a5-49fc-9d37-a575-06097ae8f687\\'}')"
+      ],
+      "elapsed_seconds": 57.688
+    },
+    {
+      "sample_id": "B_L2_0006",
+      "paper_id": "B",
+      "level": "L2",
+      "question_type": "multi_section_aggregation",
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": 0.5,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-572c1ac2-6e2b-9281-a777-c0483bb198e3\\', \\'request_id\\': \\'572c1ac2-6e2b-9281-a777-c0483bb198e3\\'}')"
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-9033085f-94f6-92bc-8285-d049f3e7d2fe\\', \\'request_id\\': \\'9033085f-94f6-92bc-8285-d049f3e7d2fe\\'}')"
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-73315ffb-249e-90b9-85f3-7c8eca484f57\\', \\'request_id\\': \\'73315ffb-249e-90b9-85f3-7c8eca484f57\\'}')"
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.500（中）",
+          "error": null
+        }
+      },
+      "errors": [
+        "faithfulness: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-572c1ac2-6e2b-9281-a777-c0483bb198e3\\', \\'request_id\\': \\'572c1ac2-6e2b-9281-a777-c0483bb198e3\\'}')",
+        "answer_relevancy: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-9033085f-94f6-92bc-8285-d049f3e7d2fe\\', \\'request_id\\': \\'9033085f-94f6-92bc-8285-d049f3e7d2fe\\'}')",
+        "context_precision: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-73315ffb-249e-90b9-85f3-7c8eca484f57\\', \\'request_id\\': \\'73315ffb-249e-90b9-85f3-7c8eca484f57\\'}')"
+      ],
+      "elapsed_seconds": 56.176
+    },
+    {
+      "sample_id": "B_L3_0001",
+      "paper_id": "B",
+      "level": "L3",
+      "question_type": "causal_synthesis",
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-fdf2eb5a-9449-93ad-b5c4-db92f30911ea\\', \\'request_id\\': \\'fdf2eb5a-9449-93ad-b5c4-db92f30911ea\\'}')"
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-3b666d0d-ca51-956f-949d-9a5e0fda3c7e\\', \\'request_id\\': \\'3b666d0d-ca51-956f-949d-9a5e0fda3c7e\\'}')"
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-872d59a1-1643-9112-9570-dd0e25c2d292\\', \\'request_id\\': \\'872d59a1-1643-9112-9570-dd0e25c2d292\\'}')"
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [
+        "faithfulness: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-fdf2eb5a-9449-93ad-b5c4-db92f30911ea\\', \\'request_id\\': \\'fdf2eb5a-9449-93ad-b5c4-db92f30911ea\\'}')",
+        "answer_relevancy: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-3b666d0d-ca51-956f-949d-9a5e0fda3c7e\\', \\'request_id\\': \\'3b666d0d-ca51-956f-949d-9a5e0fda3c7e\\'}')",
+        "context_precision: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-872d59a1-1643-9112-9570-dd0e25c2d292\\', \\'request_id\\': \\'872d59a1-1643-9112-9570-dd0e25c2d292\\'}')"
+      ],
+      "elapsed_seconds": 59.285
+    },
+    {
+      "sample_id": "B_L3_0002",
+      "paper_id": "B",
+      "level": "L3",
+      "question_type": "causal_synthesis",
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": 0.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-76c15a0b-ca96-9cbe-9099-46e4407bda32\\', \\'request_id\\': \\'76c15a0b-ca96-9cbe-9099-46e4407bda32\\'}')"
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-49898a39-0f7f-906a-a2ed-8d1e90be5041\\', \\'request_id\\': \\'49898a39-0f7f-906a-a2ed-8d1e90be5041\\'}')"
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-346904b5-1d36-9df6-a806-2f220af0c110\\', \\'request_id\\': \\'346904b5-1d36-9df6-a806-2f220af0c110\\'}')"
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.000（低）",
+          "error": null
+        }
+      },
+      "errors": [
+        "faithfulness: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-76c15a0b-ca96-9cbe-9099-46e4407bda32\\', \\'request_id\\': \\'76c15a0b-ca96-9cbe-9099-46e4407bda32\\'}')",
+        "answer_relevancy: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-49898a39-0f7f-906a-a2ed-8d1e90be5041\\', \\'request_id\\': \\'49898a39-0f7f-906a-a2ed-8d1e90be5041\\'}')",
+        "context_precision: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-346904b5-1d36-9df6-a806-2f220af0c110\\', \\'request_id\\': \\'346904b5-1d36-9df6-a806-2f220af0c110\\'}')"
+      ],
+      "elapsed_seconds": 74.573
+    },
+    {
+      "sample_id": "B_L3_0003",
+      "paper_id": "B",
+      "level": "L3",
+      "question_type": "causal_synthesis",
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-b7954bb5-6897-91f8-bcd4-755f2103a49d\\', \\'request_id\\': \\'b7954bb5-6897-91f8-bcd4-755f2103a49d\\'}')"
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-865a210b-a30f-9e82-96c8-fe4072433f04\\', \\'request_id\\': \\'865a210b-a30f-9e82-96c8-fe4072433f04\\'}')"
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-239b9a8f-945a-9bef-a68d-9782c3a3b10f\\', \\'request_id\\': \\'239b9a8f-945a-9bef-a68d-9782c3a3b10f\\'}')"
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-39698c02-487e-9888-bfb4-01f862bccb39\\', \\'request_id\\': \\'39698c02-487e-9888-bfb4-01f862bccb39\\'}')"
+        }
+      },
+      "errors": [
+        "faithfulness: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-b7954bb5-6897-91f8-bcd4-755f2103a49d\\', \\'request_id\\': \\'b7954bb5-6897-91f8-bcd4-755f2103a49d\\'}')",
+        "answer_relevancy: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-865a210b-a30f-9e82-96c8-fe4072433f04\\', \\'request_id\\': \\'865a210b-a30f-9e82-96c8-fe4072433f04\\'}')",
+        "context_precision: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-239b9a8f-945a-9bef-a68d-9782c3a3b10f\\', \\'request_id\\': \\'239b9a8f-945a-9bef-a68d-9782c3a3b10f\\'}')",
+        "context_recall: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-39698c02-487e-9888-bfb4-01f862bccb39\\', \\'request_id\\': \\'39698c02-487e-9888-bfb4-01f862bccb39\\'}')"
+      ],
+      "elapsed_seconds": 3.235
+    },
+    {
+      "sample_id": "B_L3_0004",
+      "paper_id": "B",
+      "level": "L3",
+      "question_type": "causal_synthesis",
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-4af7f45c-90f1-926b-93e8-dfe421e5afc1\\', \\'request_id\\': \\'4af7f45c-90f1-926b-93e8-dfe421e5afc1\\'}')"
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-009cc2fc-5b7d-9d26-821e-adc6573f70e7\\', \\'request_id\\': \\'009cc2fc-5b7d-9d26-821e-adc6573f70e7\\'}')"
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-69a81070-394e-99b0-9cb8-a29c53c32105\\', \\'request_id\\': \\'69a81070-394e-99b0-9cb8-a29c53c32105\\'}')"
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-3cfc837c-6e32-9842-9049-6763f6e1f931\\', \\'request_id\\': \\'3cfc837c-6e32-9842-9049-6763f6e1f931\\'}')"
+        }
+      },
+      "errors": [
+        "faithfulness: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-4af7f45c-90f1-926b-93e8-dfe421e5afc1\\', \\'request_id\\': \\'4af7f45c-90f1-926b-93e8-dfe421e5afc1\\'}')",
+        "answer_relevancy: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-009cc2fc-5b7d-9d26-821e-adc6573f70e7\\', \\'request_id\\': \\'009cc2fc-5b7d-9d26-821e-adc6573f70e7\\'}')",
+        "context_precision: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-69a81070-394e-99b0-9cb8-a29c53c32105\\', \\'request_id\\': \\'69a81070-394e-99b0-9cb8-a29c53c32105\\'}')",
+        "context_recall: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-3cfc837c-6e32-9842-9049-6763f6e1f931\\', \\'request_id\\': \\'3cfc837c-6e32-9842-9049-6763f6e1f931\\'}')"
+      ],
+      "elapsed_seconds": 8.961
+    },
+    {
+      "sample_id": "B_L4_0001",
+      "paper_id": "B",
+      "level": "L4",
+      "question_type": "tradeoff_reasoning",
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-17d22d7a-147e-9bba-8439-d9563fccfcbc\\', \\'request_id\\': \\'17d22d7a-147e-9bba-8439-d9563fccfcbc\\'}')"
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-7a560a5c-0bde-980d-8319-7859fc3c4e3a\\', \\'request_id\\': \\'7a560a5c-0bde-980d-8319-7859fc3c4e3a\\'}')"
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-0c5218d5-151c-9dd7-a67a-c5cc3d1f1c73\\', \\'request_id\\': \\'0c5218d5-151c-9dd7-a67a-c5cc3d1f1c73\\'}')"
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-691b95fe-97a8-9e6c-aaf7-c6baa911d812\\', \\'request_id\\': \\'691b95fe-97a8-9e6c-aaf7-c6baa911d812\\'}')"
+        }
+      },
+      "errors": [
+        "faithfulness: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-17d22d7a-147e-9bba-8439-d9563fccfcbc\\', \\'request_id\\': \\'17d22d7a-147e-9bba-8439-d9563fccfcbc\\'}')",
+        "answer_relevancy: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-7a560a5c-0bde-980d-8319-7859fc3c4e3a\\', \\'request_id\\': \\'7a560a5c-0bde-980d-8319-7859fc3c4e3a\\'}')",
+        "context_precision: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-0c5218d5-151c-9dd7-a67a-c5cc3d1f1c73\\', \\'request_id\\': \\'0c5218d5-151c-9dd7-a67a-c5cc3d1f1c73\\'}')",
+        "context_recall: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-691b95fe-97a8-9e6c-aaf7-c6baa911d812\\', \\'request_id\\': \\'691b95fe-97a8-9e6c-aaf7-c6baa911d812\\'}')"
+      ],
+      "elapsed_seconds": 8.702
+    },
+    {
+      "sample_id": "B_L4_0002",
+      "paper_id": "B",
+      "level": "L4",
+      "question_type": "innovation_summary",
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-c18cb7b4-2976-946a-91bc-e5b4137bad53\\', \\'request_id\\': \\'c18cb7b4-2976-946a-91bc-e5b4137bad53\\'}')"
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-108a0069-e71c-95c9-9f9b-8ddf6b4c77ce\\', \\'request_id\\': \\'108a0069-e71c-95c9-9f9b-8ddf6b4c77ce\\'}')"
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-3342bc8f-84d1-9506-b93d-c922026b710f\\', \\'request_id\\': \\'3342bc8f-84d1-9506-b93d-c922026b710f\\'}')"
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": null,
+          "status": "failed",
+          "explanation": "多次重试后仍失败。",
+          "error": "InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-df890ddc-4c85-9c6b-85ac-4ffcdf65fc8e\\', \\'request_id\\': \\'df890ddc-4c85-9c6b-85ac-4ffcdf65fc8e\\'}')"
+        }
+      },
+      "errors": [
+        "faithfulness: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-c18cb7b4-2976-946a-91bc-e5b4137bad53\\', \\'request_id\\': \\'c18cb7b4-2976-946a-91bc-e5b4137bad53\\'}')",
+        "answer_relevancy: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-108a0069-e71c-95c9-9f9b-8ddf6b4c77ce\\', \\'request_id\\': \\'108a0069-e71c-95c9-9f9b-8ddf6b4c77ce\\'}')",
+        "context_precision: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-3342bc8f-84d1-9506-b93d-c922026b710f\\', \\'request_id\\': \\'3342bc8f-84d1-9506-b93d-c922026b710f\\'}')",
+        "context_recall: InstructorRetryException('Error code: 403 - {\\'error\\': {\\'message\\': \\'Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \"use free tier only\" mode in the management console.\\', \\'type\\': \\'AllocationQuota.FreeTierOnly\\', \\'param\\': None, \\'code\\': \\'AllocationQuota.FreeTierOnly\\'}, \\'id\\': \\'chatcmpl-df890ddc-4c85-9c6b-85ac-4ffcdf65fc8e\\', \\'request_id\\': \\'df890ddc-4c85-9c6b-85ac-4ffcdf65fc8e\\'}')"
+      ],
+      "elapsed_seconds": 3.218
+    }
+  ],
+  "overall": {
+    "faithfulness": {
+      "mean": 0.9,
+      "median": 1.0,
+      "std": 0.3,
+      "min": 0.0,
+      "max": 1.0,
+      "valid_count": 10,
+      "failed_count": 10
+    },
+    "answer_relevancy": {
+      "mean": 0.81,
+      "median": 0.867,
+      "std": 0.15,
+      "min": 0.497,
+      "max": 0.981,
+      "valid_count": 12,
+      "failed_count": 8
+    },
+    "context_precision": {
+      "mean": 0.817,
+      "median": 0.975,
+      "std": 0.226,
+      "min": 0.5,
+      "max": 1.0,
+      "valid_count": 8,
+      "failed_count": 12
+    },
+    "context_recall": {
+      "mean": 0.658,
+      "median": 0.875,
+      "std": 0.392,
+      "min": 0.0,
+      "max": 1.0,
+      "valid_count": 16,
+      "failed_count": 4
+    }
+  },
+  "by_level": {
+    "L1": {
+      "faithfulness": {
+        "mean": 0.875,
+        "median": 1.0,
+        "std": 0.331,
+        "min": 0.0,
+        "max": 1.0,
+        "valid_count": 8,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.818,
+        "median": 0.873,
+        "std": 0.165,
+        "min": 0.497,
+        "max": 0.981,
+        "valid_count": 8,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.817,
+        "median": 0.975,
+        "std": 0.226,
+        "min": 0.5,
+        "max": 1.0,
+        "valid_count": 8,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 0.875,
+        "median": 1.0,
+        "std": 0.331,
+        "min": 0.0,
+        "max": 1.0,
+        "valid_count": 8,
+        "failed_count": 0
+      }
+    },
+    "L2": {
+      "faithfulness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 4
+      },
+      "answer_relevancy": {
+        "mean": 0.795,
+        "median": 0.801,
+        "std": 0.112,
+        "min": 0.657,
+        "max": 0.921,
+        "valid_count": 4,
+        "failed_count": 2
+      },
+      "context_precision": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 6
+      },
+      "context_recall": {
+        "mean": 0.423,
+        "median": 0.5,
+        "std": 0.232,
+        "min": 0.0,
+        "max": 0.75,
+        "valid_count": 6,
+        "failed_count": 0
+      }
+    },
+    "L3": {
+      "faithfulness": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 4
+      },
+      "answer_relevancy": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 4
+      },
+      "context_precision": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 4
+      },
+      "context_recall": {
+        "mean": 0.5,
+        "median": 0.5,
+        "std": 0.5,
+        "min": 0.0,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 2
+      }
+    },
+    "L4": {
+      "faithfulness": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 2
+      },
+      "answer_relevancy": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 2
+      },
+      "context_precision": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 2
+      },
+      "context_recall": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 2
+      }
+    }
+  },
+  "by_question_type": {
+    "advantages_disadvantages": {
+      "faithfulness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 1,
+        "failed_count": 1
+      },
+      "answer_relevancy": {
+        "mean": 0.921,
+        "median": 0.921,
+        "std": 0.0,
+        "min": 0.921,
+        "max": 0.921,
+        "valid_count": 1,
+        "failed_count": 1
+      },
+      "context_precision": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 2
+      },
+      "context_recall": {
+        "mean": 0.625,
+        "median": 0.625,
+        "std": 0.125,
+        "min": 0.5,
+        "max": 0.75,
+        "valid_count": 2,
+        "failed_count": 0
+      }
+    },
+    "causal_synthesis": {
+      "faithfulness": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 4
+      },
+      "answer_relevancy": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 4
+      },
+      "context_precision": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 4
+      },
+      "context_recall": {
+        "mean": 0.5,
+        "median": 0.5,
+        "std": 0.5,
+        "min": 0.0,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 2
+      }
+    },
+    "innovation_summary": {
+      "faithfulness": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 1
+      },
+      "answer_relevancy": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 1
+      },
+      "context_precision": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 1
+      },
+      "context_recall": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 1
+      }
+    },
+    "method_result_integration": {
+      "faithfulness": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 1
+      },
+      "answer_relevancy": {
+        "mean": 0.657,
+        "median": 0.657,
+        "std": 0.0,
+        "min": 0.657,
+        "max": 0.657,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 1
+      },
+      "context_recall": {
+        "mean": 0.286,
+        "median": 0.286,
+        "std": 0.0,
+        "min": 0.286,
+        "max": 0.286,
+        "valid_count": 1,
+        "failed_count": 0
+      }
+    },
+    "multi_section_aggregation": {
+      "faithfulness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 1,
+        "failed_count": 2
+      },
+      "answer_relevancy": {
+        "mean": 0.801,
+        "median": 0.801,
+        "std": 0.086,
+        "min": 0.715,
+        "max": 0.887,
+        "valid_count": 2,
+        "failed_count": 1
+      },
+      "context_precision": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 3
+      },
+      "context_recall": {
+        "mean": 0.333,
+        "median": 0.5,
+        "std": 0.236,
+        "min": 0.0,
+        "max": 0.5,
+        "valid_count": 3,
+        "failed_count": 0
+      }
+    },
+    "specific_figure_table": {
+      "faithfulness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.912,
+        "median": 0.912,
+        "std": 0.069,
+        "min": 0.843,
+        "max": 0.981,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.975,
+        "median": 0.975,
+        "std": 0.025,
+        "min": 0.95,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      }
+    },
+    "specific_formula": {
+      "faithfulness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.879,
+        "median": 0.879,
+        "std": 0.032,
+        "min": 0.847,
+        "max": 0.91,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      }
+    },
+    "specific_module": {
+      "faithfulness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 3,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.788,
+        "median": 0.9,
+        "std": 0.207,
+        "min": 0.497,
+        "max": 0.966,
+        "valid_count": 3,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.694,
+        "median": 0.583,
+        "std": 0.219,
+        "min": 0.5,
+        "max": 1.0,
+        "valid_count": 3,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 0.667,
+        "median": 1.0,
+        "std": 0.471,
+        "min": 0.0,
+        "max": 1.0,
+        "valid_count": 3,
+        "failed_count": 0
+      }
+    },
+    "specific_parameter": {
+      "faithfulness": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.596,
+        "median": 0.596,
+        "std": 0.0,
+        "min": 0.596,
+        "max": 0.596,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.5,
+        "median": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 1,
+        "failed_count": 0
+      }
+    },
+    "tradeoff_reasoning": {
+      "faithfulness": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 1
+      },
+      "answer_relevancy": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 1
+      },
+      "context_precision": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 1
+      },
+      "context_recall": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "valid_count": 0,
+        "failed_count": 1
+      }
+    }
+  },
+  "run_manifest": {
+    "ragas_version": "0.4.3",
+    "python_version": "3.13.14",
+    "evaluator": {
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "judge_provider": "openai",
+      "judge_model": "qwen3.7-plus",
+      "judge_max_tokens": 8192,
+      "embedding_provider": "openai",
+      "embedding_model": "text-embedding-v4",
+      "embedding_dimensions": 1024,
+      "embedding_interface": "modern",
+      "max_concurrency": 8,
+      "max_retries": 3,
+      "request_timeout_seconds": 120,
+      "retry_base_delay_seconds": 1.0,
+      "answer_relevancy_strictness": 3,
+      "score_round_digits": 3
+    },
+    "skipped_before_scoring": []
+  }
+}

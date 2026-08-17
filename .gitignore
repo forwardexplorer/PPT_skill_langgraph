@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+build/
+dist/
+wheels/
+volumes/
+markdown/
+references/
+*.py[oc]
+*.egg-info
+.claude
+.pytest_cache
+
+# Virtual environments
+.venv
+.langgraph_api
+.python-version
+
+import_trace.txt
+uv.lock
+*.toml
+.env

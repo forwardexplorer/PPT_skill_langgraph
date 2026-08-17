@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+.lead { position:absolute; left:60pt; top:54pt; width:610pt; color:#1F3864; font-size:13.5pt; font-weight:bold; line-height:1.2; }
+</style></head>
+<body>
+  <div class="hband"></div><div class="hnum"><p>01</p></div>
+  <div class="htitle"><p>Motivation &amp; Contributions</p></div>
+  <div class="hsub"><p>Why 3D Geometry</p></div>
+
+  <div class="lead"><p>Humans recognize places via stable 3D structure, not just 2D appearance — GE-VPR injects this insight</p></div>
+
+  <!-- key insight card -->
+  <div class="card barT" style="left:60pt; top:92pt; width:305pt; height:122pt; padding:9pt 14pt;">
+    <img class="icn" src="../assets/ic_bulb.png" style="left:268pt; top:9pt; width:22pt; height:22pt;">
+    <p class="ctitle" style="font-size:13.5pt;">Key insight: 3D structure is stable</p>
+    <ul style="margin-top:5pt; font-size:10.5pt; line-height:1.28;">
+      <li>Lighting &amp; weather <b>do not alter</b> geometric point positions</li>
+      <li>3D structure <b class="teal">compensates</b> for viewpoint / perspective change</li>
+      <li>Pure-3D methods need costly LiDAR &amp; ignore rich 2D semantics</li>
+    </ul>
+  </div>
+
+  <!-- gap card -->
+  <div class="card barO" style="left:60pt; top:222pt; width:305pt; height:118pt; padding:9pt 14pt;">
+    <img class="icn" src="../assets/ic_layers.png" style="left:268pt; top:9pt; width:22pt; height:22pt;">
+    <p class="ctitle" style="font-size:13.5pt;">Research gap</p>
+    <ul style="margin-top:5pt; font-size:10.5pt; line-height:1.28;">
+      <li>2D &amp; 3D features are <b>complementary</b> but rarely fused effectively</li>
+      <li>Naive descriptor concatenation causes <b class="red">2D–3D imbalance</b> &amp; degrades performance</li>
+      <li>Goal: a <b>purely vision-based</b> framework that injects 3D awareness into 2D VPR</li>
+    </ul>
+  </div>
+
+  <!-- contributions -->
+  <div class="abs" style="left:378pt; top:92pt; width:282pt;"><p class="ctitle" style="font-size:14pt;">Main Contributions</p></div>
+  <div class="card barL" style="left:378pt; top:114pt; width:282pt; height:52pt; padding:7pt 12pt;">
+    <p class="blue" style="font-size:12pt; font-weight:bold;">1 · GE-VPR framework</p>
+    <p class="body" style="font-size:10pt;">Purely vision-based, combines rich 2D features with robust 3D point-cloud structure</p></div>
+  <div class="card barL" style="left:378pt; top:172pt; width:282pt; height:52pt; padding:7pt 12pt;">
+    <p class="blue" style="font-size:12pt; font-weight:bold;">2 · 2D-3D hybrid augmentation network</p>
+    <p class="body" style="font-size:10pt;">Fuses 3D geometric structure with 2D semantics for reliable recognition</p></div>
+  <div class="card barL" style="left:378pt; top:230pt; width:282pt; height:52pt; padding:7pt 12pt;">
+    <p class="blue" style="font-size:12pt; font-weight:bold;">3 · Descriptor fine-tuning mechanism</p>
+    <p class="body" style="font-size:10pt;">Highly aggregated hybrid modifier refines any 2D VPR baseline</p></div>
+  <div class="card barL" style="left:378pt; top:288pt; width:282pt; height:52pt; padding:7pt 12pt;">
+    <p class="blue" style="font-size:12pt; font-weight:bold;">4 · Extensive validation</p>
+    <p class="body" style="font-size:10pt;">Superior accuracy &amp; robustness on benchmark driving datasets</p></div>
+  <div class="pagenum"><p>4</p></div>
+</body></html>

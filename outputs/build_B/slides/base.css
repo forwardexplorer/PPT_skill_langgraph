@@ -1,0 +1,42 @@
+/* shared academic theme — navy/blue */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; position: relative;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6fb; color: #333333; overflow: hidden;
+  display: flex;
+}
+.abs { position: absolute; }
+
+/* header band */
+.hband { position: absolute; left: 0; top: 0; width: 720pt; height: 46pt;
+  background: #1F3864; }
+.htitle { position: absolute; left: 60pt; top: 11pt; color: #ffffff; font-size: 20pt; font-weight: bold; }
+.hnum { position: absolute; left: 22pt; top: 8pt; color: #8AB4F8; font-size: 24pt; font-weight: bold; }
+.hsub { position: absolute; right: 22pt; top: 16pt; color: #c7d6f5; font-size: 12pt; }
+.pagenum { position: absolute; right: 16pt; bottom: 8pt; color: #9aa7bd; font-size: 10pt; }
+
+/* cards */
+.card { position: absolute; background: #ffffff; border-radius: 8pt;
+  box-shadow: 1px 2px 6px rgba(31,56,100,0.12); }
+.barL { border-left: 5pt solid #1A56DB; }
+.barT { border-left: 5pt solid #17A2B8; }
+.barO { border-left: 5pt solid #E8833A; }
+.barG { border-left: 5pt solid #2E9E5B; }
+.barR { border-left: 5pt solid #D64545; }
+
+/* text helpers */
+.ctitle { color: #1F3864; font-weight: bold; }
+.navy { color: #1F3864; }
+.blue { color: #1A56DB; }
+.teal { color: #17A2B8; }
+.red  { color: #D64545; }
+.green{ color: #2E9E5B; }
+.orange{ color: #E8833A; }
+.grey { color: #64748b; }
+.body { color: #3f4a5a; line-height: 1.32; }
+h1,h2,h3,h4,h5,h6 { font-size: inherit; font-weight: inherit; line-height: inherit; margin: 0; }
+ul { margin-left: 15pt; }
+li { color: #3f4a5a; line-height: 1.34; margin-bottom: 2pt; }
+.icn { position: absolute; }

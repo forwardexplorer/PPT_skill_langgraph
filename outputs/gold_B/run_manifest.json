@@ -1,0 +1,74 @@
+{
+  "paper_id": "B",
+  "pdf_path": "docs/B.pdf",
+  "config": {
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "l1_model": "qwen-turbo",
+    "l2_model": "qwen-max",
+    "l3_model": "qwen3-max",
+    "l4_model": "qwen3-max",
+    "reference_model": "qwen3-max",
+    "verifier_model": "deepseek-v3",
+    "ablation_model": "qwen-max",
+    "level_ratios": {
+      "L1": 0.4,
+      "L2": 0.3,
+      "L3": 0.2,
+      "L4": 0.1
+    },
+    "target_samples": 20,
+    "max_concurrency": 4,
+    "max_retries": 3,
+    "request_timeout_seconds": 180,
+    "retry_base_delay_seconds": 2.0,
+    "generation_temperature": 0.7,
+    "verification_temperature": 0.0,
+    "max_tokens": 4096,
+    "min_evidence_chars": 120,
+    "max_evidence_chars": 2000,
+    "l2_evidence_count": 3,
+    "l3_evidence_count": 3,
+    "l4_evidence_count": 6,
+    "run_ablation": true,
+    "seed": 20260814,
+    "prompt_versions": {
+      "l1": "v1.0",
+      "l2": "v1.0",
+      "l3": "v1.0",
+      "l4": "v1.0",
+      "reference": "v1.0",
+      "verifier": "v1.0",
+      "ablation": "v1.0"
+    },
+    "level_quota": {
+      "L1": 8,
+      "L2": 6,
+      "L3": 4,
+      "L4": 2
+    }
+  },
+  "evidence_stats": {
+    "paper_id": "B",
+    "evidence_count": 93,
+    "sections": {
+      "（未分节）": 3,
+      "I. INTRODUCTION": 12,
+      "II. RELATED WORKS": 7,
+      "III. METHOD": 21,
+      "IV. EXPERIMENTS": 34,
+      "V. CONCLUSION": 16
+    },
+    "with_specific_objects": 39,
+    "total_chars": 78867
+  },
+  "produced": {
+    "total": 20,
+    "by_level": {
+      "L1": 8,
+      "L2": 6,
+      "L3": 4,
+      "L4": 2
+    },
+    "rejected": 11
+  }
+}

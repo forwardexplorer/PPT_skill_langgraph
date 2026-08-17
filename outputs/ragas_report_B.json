@@ -1,0 +1,1439 @@
+{
+  "results": [
+    {
+      "sample_id": "B_L1_0001",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_module",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.966,
+      "context_precision": 0.5,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.966,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.966（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.500（中）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 126.334
+    },
+    {
+      "sample_id": "B_L1_0002",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_module",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.936,
+      "context_precision": 0.583,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.936,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.936（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.583,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.583（中）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 127.522
+    },
+    {
+      "sample_id": "B_L1_0003",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_module",
+      "faithfulness": 0.8,
+      "answer_relevancy": 0.985,
+      "context_precision": 1.0,
+      "context_recall": 0.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 0.8,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：0.800（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.985,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.985（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：1.000（高）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.000（低）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 127.115
+    },
+    {
+      "sample_id": "B_L1_0004",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_formula",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.93,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.93,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.930（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：1.000（高）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 127.925
+    },
+    {
+      "sample_id": "B_L1_0005",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_figure_table",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.906,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.906,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.906（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：1.000（高）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 122.83
+    },
+    {
+      "sample_id": "B_L1_0006",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_figure_table",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.97,
+      "context_precision": 0.95,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.97,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.970（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.95,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.950（高）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 164.751
+    },
+    {
+      "sample_id": "B_L1_0007",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_parameter",
+      "faithfulness": 0.25,
+      "answer_relevancy": 0.726,
+      "context_precision": 0.5,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 0.25,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：0.250（低）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.726,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.726（中）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.500（中）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 134.936
+    },
+    {
+      "sample_id": "B_L1_0008",
+      "paper_id": "B",
+      "level": "L1",
+      "question_type": "specific_formula",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.812,
+      "context_precision": 0.583,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.812,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.812（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.583,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.583（中）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 154.431
+    },
+    {
+      "sample_id": "B_L2_0001",
+      "paper_id": "B",
+      "level": "L2",
+      "question_type": "advantages_disadvantages",
+      "faithfulness": 0.857,
+      "answer_relevancy": 0.909,
+      "context_precision": 0.0,
+      "context_recall": 0.5,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 0.857,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：0.857（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.909,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.909（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.0,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.000（低）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.500（中）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 139.689
+    },
+    {
+      "sample_id": "B_L2_0002",
+      "paper_id": "B",
+      "level": "L2",
+      "question_type": "method_result_integration",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.585,
+      "context_precision": 0.25,
+      "context_recall": 0.286,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.585,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.585（中）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.25,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.250（低）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.286,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.286（低）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 129.921
+    },
+    {
+      "sample_id": "B_L2_0003",
+      "paper_id": "B",
+      "level": "L2",
+      "question_type": "multi_section_aggregation",
+      "faithfulness": 0.8,
+      "answer_relevancy": 0.694,
+      "context_precision": 0.0,
+      "context_recall": 0.5,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 0.8,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：0.800（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.694,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.694（中）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.0,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.000（低）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.500（中）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 114.42
+    },
+    {
+      "sample_id": "B_L2_0004",
+      "paper_id": "B",
+      "level": "L2",
+      "question_type": "multi_section_aggregation",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.898,
+      "context_precision": 0.333,
+      "context_recall": 0.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.898,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.898（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.333,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.333（低）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.000（低）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 154.756
+    },
+    {
+      "sample_id": "B_L2_0005",
+      "paper_id": "B",
+      "level": "L2",
+      "question_type": "advantages_disadvantages",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.801,
+      "context_precision": 0.333,
+      "context_recall": 0.75,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.801,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.801（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.333,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.333（低）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.75,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.750（中）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 140.222
+    },
+    {
+      "sample_id": "B_L2_0006",
+      "paper_id": "B",
+      "level": "L2",
+      "question_type": "multi_section_aggregation",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.359,
+      "context_precision": 0.5,
+      "context_recall": 0.5,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.359,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.359（低）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.500（中）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.500（中）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 131.105
+    },
+    {
+      "sample_id": "B_L3_0001",
+      "paper_id": "B",
+      "level": "L3",
+      "question_type": "causal_synthesis",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.827,
+      "context_precision": 0.45,
+      "context_recall": 1.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.827,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.827（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.45,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.450（低）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：1.000（高）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 167.349
+    },
+    {
+      "sample_id": "B_L3_0002",
+      "paper_id": "B",
+      "level": "L3",
+      "question_type": "causal_synthesis",
+      "faithfulness": 0.889,
+      "answer_relevancy": 0.956,
+      "context_precision": 0.45,
+      "context_recall": 0.333,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 0.889,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：0.889（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.956,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.956（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.45,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.450（低）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.333,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.333（低）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 152.812
+    },
+    {
+      "sample_id": "B_L3_0003",
+      "paper_id": "B",
+      "level": "L3",
+      "question_type": "causal_synthesis",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.962,
+      "context_precision": 0.5,
+      "context_recall": 0.0,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.962,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.962（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.500（中）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.0,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.000（低）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 177.499
+    },
+    {
+      "sample_id": "B_L3_0004",
+      "paper_id": "B",
+      "level": "L3",
+      "question_type": "causal_synthesis",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.861,
+      "context_precision": 0.2,
+      "context_recall": 0.5,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.861,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.861（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.2,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.200（低）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.500（中）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 163.464
+    },
+    {
+      "sample_id": "B_L4_0001",
+      "paper_id": "B",
+      "level": "L4",
+      "question_type": "tradeoff_reasoning",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.821,
+      "context_precision": 0.589,
+      "context_recall": 0.5,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 1.0,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：1.000（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.821,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.821（高）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.589,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.589（中）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.500（中）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 128.383
+    },
+    {
+      "sample_id": "B_L4_0002",
+      "paper_id": "B",
+      "level": "L4",
+      "question_type": "innovation_summary",
+      "faithfulness": 0.9,
+      "answer_relevancy": 0.474,
+      "context_precision": 0.0,
+      "context_recall": 0.5,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "value": 0.9,
+          "status": "ok",
+          "explanation": "回答中受检索上下文支持的比例：0.900（高）",
+          "error": null
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "value": 0.474,
+          "status": "ok",
+          "explanation": "回答与问题的贴合程度：0.474（低）",
+          "error": null
+        },
+        "context_precision": {
+          "name": "context_precision",
+          "value": 0.0,
+          "status": "ok",
+          "explanation": "相关上下文在检索结果中的排序质量：0.000（低）",
+          "error": null
+        },
+        "context_recall": {
+          "name": "context_recall",
+          "value": 0.5,
+          "status": "ok",
+          "explanation": "标准答案所需信息被检索覆盖的比例：0.500（中）",
+          "error": null
+        }
+      },
+      "errors": [],
+      "elapsed_seconds": 173.289
+    }
+  ],
+  "overall": {
+    "faithfulness": {
+      "mean": 0.925,
+      "median": 1.0,
+      "std": 0.169,
+      "min": 0.25,
+      "max": 1.0,
+      "valid_count": 20,
+      "failed_count": 0
+    },
+    "answer_relevancy": {
+      "mean": 0.819,
+      "median": 0.879,
+      "std": 0.169,
+      "min": 0.359,
+      "max": 0.985,
+      "valid_count": 20,
+      "failed_count": 0
+    },
+    "context_precision": {
+      "mean": 0.486,
+      "median": 0.5,
+      "std": 0.311,
+      "min": 0.0,
+      "max": 1.0,
+      "valid_count": 20,
+      "failed_count": 0
+    },
+    "context_recall": {
+      "mean": 0.618,
+      "median": 0.5,
+      "std": 0.361,
+      "min": 0.0,
+      "max": 1.0,
+      "valid_count": 20,
+      "failed_count": 0
+    }
+  },
+  "by_level": {
+    "L1": {
+      "faithfulness": {
+        "mean": 0.881,
+        "median": 1.0,
+        "std": 0.247,
+        "min": 0.25,
+        "max": 1.0,
+        "valid_count": 8,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.904,
+        "median": 0.933,
+        "std": 0.084,
+        "min": 0.726,
+        "max": 0.985,
+        "valid_count": 8,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.764,
+        "median": 0.766,
+        "std": 0.225,
+        "min": 0.5,
+        "max": 1.0,
+        "valid_count": 8,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 0.875,
+        "median": 1.0,
+        "std": 0.331,
+        "min": 0.0,
+        "max": 1.0,
+        "valid_count": 8,
+        "failed_count": 0
+      }
+    },
+    "L2": {
+      "faithfulness": {
+        "mean": 0.943,
+        "median": 1.0,
+        "std": 0.083,
+        "min": 0.8,
+        "max": 1.0,
+        "valid_count": 6,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.708,
+        "median": 0.748,
+        "std": 0.192,
+        "min": 0.359,
+        "max": 0.909,
+        "valid_count": 6,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.236,
+        "median": 0.291,
+        "std": 0.183,
+        "min": 0.0,
+        "max": 0.5,
+        "valid_count": 6,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 0.423,
+        "median": 0.5,
+        "std": 0.232,
+        "min": 0.0,
+        "max": 0.75,
+        "valid_count": 6,
+        "failed_count": 0
+      }
+    },
+    "L3": {
+      "faithfulness": {
+        "mean": 0.972,
+        "median": 1.0,
+        "std": 0.048,
+        "min": 0.889,
+        "max": 1.0,
+        "valid_count": 4,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.901,
+        "median": 0.908,
+        "std": 0.059,
+        "min": 0.827,
+        "max": 0.962,
+        "valid_count": 4,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.4,
+        "median": 0.45,
+        "std": 0.117,
+        "min": 0.2,
+        "max": 0.5,
+        "valid_count": 4,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 0.458,
+        "median": 0.416,
+        "std": 0.361,
+        "min": 0.0,
+        "max": 1.0,
+        "valid_count": 4,
+        "failed_count": 0
+      }
+    },
+    "L4": {
+      "faithfulness": {
+        "mean": 0.95,
+        "median": 0.95,
+        "std": 0.05,
+        "min": 0.9,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.647,
+        "median": 0.647,
+        "std": 0.173,
+        "min": 0.474,
+        "max": 0.821,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.294,
+        "median": 0.294,
+        "std": 0.294,
+        "min": 0.0,
+        "max": 0.589,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 0.5,
+        "median": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "valid_count": 2,
+        "failed_count": 0
+      }
+    }
+  },
+  "by_question_type": {
+    "advantages_disadvantages": {
+      "faithfulness": {
+        "mean": 0.928,
+        "median": 0.928,
+        "std": 0.072,
+        "min": 0.857,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.855,
+        "median": 0.855,
+        "std": 0.054,
+        "min": 0.801,
+        "max": 0.909,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.167,
+        "median": 0.167,
+        "std": 0.167,
+        "min": 0.0,
+        "max": 0.333,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 0.625,
+        "median": 0.625,
+        "std": 0.125,
+        "min": 0.5,
+        "max": 0.75,
+        "valid_count": 2,
+        "failed_count": 0
+      }
+    },
+    "causal_synthesis": {
+      "faithfulness": {
+        "mean": 0.972,
+        "median": 1.0,
+        "std": 0.048,
+        "min": 0.889,
+        "max": 1.0,
+        "valid_count": 4,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.901,
+        "median": 0.908,
+        "std": 0.059,
+        "min": 0.827,
+        "max": 0.962,
+        "valid_count": 4,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.4,
+        "median": 0.45,
+        "std": 0.117,
+        "min": 0.2,
+        "max": 0.5,
+        "valid_count": 4,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 0.458,
+        "median": 0.416,
+        "std": 0.361,
+        "min": 0.0,
+        "max": 1.0,
+        "valid_count": 4,
+        "failed_count": 0
+      }
+    },
+    "innovation_summary": {
+      "faithfulness": {
+        "mean": 0.9,
+        "median": 0.9,
+        "std": 0.0,
+        "min": 0.9,
+        "max": 0.9,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.474,
+        "median": 0.474,
+        "std": 0.0,
+        "min": 0.474,
+        "max": 0.474,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 0.5,
+        "median": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "valid_count": 1,
+        "failed_count": 0
+      }
+    },
+    "method_result_integration": {
+      "faithfulness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.585,
+        "median": 0.585,
+        "std": 0.0,
+        "min": 0.585,
+        "max": 0.585,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.25,
+        "median": 0.25,
+        "std": 0.0,
+        "min": 0.25,
+        "max": 0.25,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 0.286,
+        "median": 0.286,
+        "std": 0.0,
+        "min": 0.286,
+        "max": 0.286,
+        "valid_count": 1,
+        "failed_count": 0
+      }
+    },
+    "multi_section_aggregation": {
+      "faithfulness": {
+        "mean": 0.933,
+        "median": 1.0,
+        "std": 0.094,
+        "min": 0.8,
+        "max": 1.0,
+        "valid_count": 3,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.65,
+        "median": 0.694,
+        "std": 0.222,
+        "min": 0.359,
+        "max": 0.898,
+        "valid_count": 3,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.278,
+        "median": 0.333,
+        "std": 0.208,
+        "min": 0.0,
+        "max": 0.5,
+        "valid_count": 3,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 0.333,
+        "median": 0.5,
+        "std": 0.236,
+        "min": 0.0,
+        "max": 0.5,
+        "valid_count": 3,
+        "failed_count": 0
+      }
+    },
+    "specific_figure_table": {
+      "faithfulness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.938,
+        "median": 0.938,
+        "std": 0.032,
+        "min": 0.906,
+        "max": 0.97,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.975,
+        "median": 0.975,
+        "std": 0.025,
+        "min": 0.95,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      }
+    },
+    "specific_formula": {
+      "faithfulness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.871,
+        "median": 0.871,
+        "std": 0.059,
+        "min": 0.812,
+        "max": 0.93,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.791,
+        "median": 0.791,
+        "std": 0.209,
+        "min": 0.583,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 2,
+        "failed_count": 0
+      }
+    },
+    "specific_module": {
+      "faithfulness": {
+        "mean": 0.933,
+        "median": 1.0,
+        "std": 0.094,
+        "min": 0.8,
+        "max": 1.0,
+        "valid_count": 3,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.962,
+        "median": 0.966,
+        "std": 0.02,
+        "min": 0.936,
+        "max": 0.985,
+        "valid_count": 3,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.694,
+        "median": 0.583,
+        "std": 0.219,
+        "min": 0.5,
+        "max": 1.0,
+        "valid_count": 3,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 0.667,
+        "median": 1.0,
+        "std": 0.471,
+        "min": 0.0,
+        "max": 1.0,
+        "valid_count": 3,
+        "failed_count": 0
+      }
+    },
+    "specific_parameter": {
+      "faithfulness": {
+        "mean": 0.25,
+        "median": 0.25,
+        "std": 0.0,
+        "min": 0.25,
+        "max": 0.25,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.726,
+        "median": 0.726,
+        "std": 0.0,
+        "min": 0.726,
+        "max": 0.726,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.5,
+        "median": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 1,
+        "failed_count": 0
+      }
+    },
+    "tradeoff_reasoning": {
+      "faithfulness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.821,
+        "median": 0.821,
+        "std": 0.0,
+        "min": 0.821,
+        "max": 0.821,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "context_precision": {
+        "mean": 0.589,
+        "median": 0.589,
+        "std": 0.0,
+        "min": 0.589,
+        "max": 0.589,
+        "valid_count": 1,
+        "failed_count": 0
+      },
+      "context_recall": {
+        "mean": 0.5,
+        "median": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "valid_count": 1,
+        "failed_count": 0
+      }
+    }
+  },
+  "run_manifest": {
+    "ragas_version": "0.4.3",
+    "python_version": "3.13.14",
+    "evaluator": {
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "judge_provider": "openai",
+      "judge_model": "qwen3.7-plus",
+      "judge_max_tokens": 8192,
+      "embedding_provider": "openai",
+      "embedding_model": "text-embedding-v4",
+      "embedding_dimensions": 1024,
+      "embedding_interface": "modern",
+      "max_concurrency": 8,
+      "max_retries": 3,
+      "request_timeout_seconds": 120,
+      "retry_base_delay_seconds": 1.0,
+      "answer_relevancy_strictness": 3,
+      "score_round_digits": 3
+    },
+    "skipped_before_scoring": []
+  }
+}

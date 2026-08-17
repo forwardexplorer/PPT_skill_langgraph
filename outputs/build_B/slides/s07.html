@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+.lead { position:absolute; left:60pt; top:56pt; width:600pt; color:#1F3864; font-size:14.5pt; font-weight:bold; }
+.adp { position:absolute; left:410pt; top:150pt; width:250pt; }
+.cap { position:absolute; left:410pt; top:290pt; width:250pt; color:#64748b; font-size:9pt; font-style:italic; }
+</style></head>
+<body>
+  <div class="hband"></div><div class="hnum"><p>03</p></div>
+  <div class="htitle"><p>Method — 2D VPR Backbone</p></div>
+  <div class="hsub"><p>Step 1 / 3</p></div>
+
+  <div class="lead"><p>A fine-tuned DINOv2 foundation model extracts rich, versatile 2D visual features</p></div>
+
+  <div class="card barL" style="left:60pt; top:88pt; width:330pt; height:118pt; padding:9pt 14pt;">
+    <img class="icn" src="../assets/ic_eye.png" style="left:296pt; top:9pt; width:22pt; height:22pt;">
+    <p class="ctitle" style="font-size:13.5pt;">Feature extraction — ViT / DINOv2</p>
+    <ul style="margin-top:5pt; font-size:10.5pt;">
+      <li>RGB image → H×W×3 tensor, split into P×P patches + class token &amp; position embeddings</li>
+      <li>L transformer encoder blocks (MHA + MLP + LayerNorm) yield general visual features</li>
+      <li>Self-supervised DINOv2 pre-training → strong cross-domain generalization</li>
+    </ul>
+  </div>
+
+  <div class="card barT" style="left:60pt; top:214pt; width:330pt; height:122pt; padding:9pt 14pt;">
+    <img class="icn" src="../assets/ic_layers.png" style="left:296pt; top:9pt; width:22pt; height:22pt;">
+    <p class="ctitle" style="font-size:13.5pt;">Adapter + aggregation</p>
+    <ul style="margin-top:5pt; font-size:10.5pt;">
+      <li>Lightweight <b>multi-scale convolutional adapter</b> fine-tunes the frozen ViT for VPR</li>
+      <li>Multi-level GeM pooling (1×1, 2×2, 3×3) → 14×D feature encoding</li>
+      <li>Self-attention concentrates features → <b class="blue">raw 2D descriptor</b></li>
+    </ul>
+  </div>
+
+  <div class="abs" style="left:410pt; top:88pt; width:250pt;">
+    <p class="ctitle" style="font-size:13pt;">Adapted ViT module</p>
+    <p class="body" style="font-size:10pt; margin-top:3pt;">Only the adapter is trained; the pre-trained ViT stays frozen — efficient task-specific tuning.</p>
+  </div>
+  <img class="adp" src="../assets/fig3_adapter.png">
+  <div class="cap"><p>Fig. 3 — Multi-scale convolutional adapter: up-projection, multi-scale conv, down-projection &amp; skip connections.</p></div>
+  <div class="pagenum"><p>7</p></div>
+</body></html>
